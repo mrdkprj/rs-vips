@@ -5,4 +5,5 @@
 /tests
 generator/target
 generator/introspect
+generator/Cargo.lock
 Cargo.lock
