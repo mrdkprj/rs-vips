@@ -13,6 +13,54 @@ use crate::VipsTarget;
 use std::ptr::null_mut;
 
 impl VipsImage {
+    /// VipsCICP2scRGB (CICP2scRGB), transform CICP to scRGB
+    /// returns `VipsImage` - Output image
+    pub fn CICP2scRGB(&self) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "CICP2scRGB",
+            VOption::new()
+                .set("in", self)
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("Cicp2ScRgb (vips_CICP2scRGB) failed".to_string()),
+        )
+    }
+
+    /// VipsCICP2scRGB (CICP2scRGB), transform CICP to scRGB
+    /// returns `VipsImage` - Output image
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// colour_primaries: [`CICPColourPrimaries`] -> CICP colour primaries (H.273 Table 2)
+    ///
+    /// transfer_characteristics: [`CICPTransferCharacteristics`] -> CICP transfer characteristics (H.273 Table 3)
+    ///
+    /// matrix_coefficients: [`CICPMatrixCoefficients`] -> CICP matrix coefficients (H.273 Table 4)
+    pub fn CICP2scRGB_with_opts(&self, option: VOption) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "CICP2scRGB",
+            option
+                .set("in", self)
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("Cicp2ScRgb (vips_CICP2scRGB) failed".to_string()),
+        )
+    }
+
     /// VipsCMC2LCh (CMC2LCh), transform LCh to CMC
     /// returns `VipsImage` - Output image
     pub fn CMC2LCh(&self) -> Result<VipsImage> {
@@ -374,6 +422,26 @@ impl VipsImage {
             vips_op_response,
             out_out,
             Error::OperationError("Oklch2Oklab (vips_Oklch2Oklab) failed".to_string()),
+        )
+    }
+
+    /// VipsUHDR2scRGB (UHDR2scRGB), transform UHDR to scRGB
+    /// returns `VipsImage` - Output image
+    pub fn UHDR2scRGB(&self) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "UHDR2scRGB",
+            VOption::new()
+                .set("in", self)
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("Uhdr2ScRgb (vips_UHDR2scRGB) failed".to_string()),
         )
     }
 
@@ -2558,7 +2626,11 @@ impl VipsImage {
     ///
     /// <ins>Optional arguments</ins>
     ///
-    /// bitdepth: `i32` -> Number of bits per pixel
+    /// bitdepth: `i32` -> Number of bits to decode to
+    ///
+    /// half_size: `bool` -> Decode image at half size
+    ///
+    /// auto_brightness: `bool` -> Applies histogram based auto-brightness
     ///
     /// flags: [`ForeignFlags`] -> Flags for this file
     ///
@@ -2622,7 +2694,11 @@ impl VipsImage {
     ///
     /// <ins>Optional arguments</ins>
     ///
-    /// bitdepth: `i32` -> Number of bits per pixel
+    /// bitdepth: `i32` -> Number of bits to decode to
+    ///
+    /// half_size: `bool` -> Decode image at half size
+    ///
+    /// auto_brightness: `bool` -> Applies histogram based auto-brightness
     ///
     /// flags: [`ForeignFlags`] -> Flags for this file
     ///
@@ -2686,7 +2762,11 @@ impl VipsImage {
     ///
     /// <ins>Optional arguments</ins>
     ///
-    /// bitdepth: `i32` -> Number of bits per pixel
+    /// bitdepth: `i32` -> Number of bits to decode to
+    ///
+    /// half_size: `bool` -> Decode image at half size
+    ///
+    /// auto_brightness: `bool` -> Applies histogram based auto-brightness
     ///
     /// flags: [`ForeignFlags`] -> Flags for this file
     ///
@@ -5211,7 +5291,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=0, is_a, get_flags, header, load
+    /// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=150, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// filename: `&str` -> Filename to load from
@@ -5236,7 +5316,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=0, is_a, get_flags, header, load
+    /// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=150, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// filename: `&str` -> Filename to load from
@@ -5281,7 +5361,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadHeifBuffer (heifload_buffer), load a HEIF image, priority=0, is_a_buffer, get_flags, header, load
+    /// VipsForeignLoadHeifBuffer (heifload_buffer), load a HEIF image, priority=150, is_a_buffer, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// buffer: `&[u8]` -> Buffer to load from
@@ -5306,7 +5386,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadHeifBuffer (heifload_buffer), load a HEIF image, priority=0, is_a_buffer, get_flags, header, load
+    /// VipsForeignLoadHeifBuffer (heifload_buffer), load a HEIF image, priority=150, is_a_buffer, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// buffer: `&[u8]` -> Buffer to load from
@@ -5351,7 +5431,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadHeifSource (heifload_source), load a HEIF image, nocache, priority=0, is_a_source, get_flags, header, load
+    /// VipsForeignLoadHeifSource (heifload_source), load a HEIF image, nocache, priority=150, is_a_source, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// source: `&VipsSource` -> Source to load from
@@ -5376,7 +5456,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadHeifSource (heifload_source), load a HEIF image, nocache, priority=0, is_a_source, get_flags, header, load
+    /// VipsForeignLoadHeifSource (heifload_source), load a HEIF image, nocache, priority=150, is_a_source, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// source: `&VipsSource` -> Source to load from
@@ -5421,7 +5501,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha
+    /// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha cicp
     ///
     /// filename: `&str` -> Filename to save to
     pub fn heifsave(&self, filename: &str) -> Result<()> {
@@ -5441,7 +5521,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha
+    /// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha cicp
     ///
     /// filename: `&str` -> Filename to save to
     ///
@@ -5462,6 +5542,8 @@ impl VipsImage {
     /// encoder: [`ForeignHeifEncoder`] -> Select encoder to use
     ///
     /// tune: `&str` -> Tuning parameters
+    ///
+    /// options: `&str` -> Encoder-specific options
     ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
@@ -5487,7 +5569,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveHeifBuffer (heifsave_buffer), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha
+    /// VipsForeignSaveHeifBuffer (heifsave_buffer), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha cicp
     /// returns `Vec<u8>` - Buffer to save to
     pub fn heifsave_buffer(&self) -> Result<Vec<u8>> {
         let mut buffer_out = Vec::new();
@@ -5507,7 +5589,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveHeifBuffer (heifsave_buffer), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha
+    /// VipsForeignSaveHeifBuffer (heifsave_buffer), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha cicp
     /// returns `Vec<u8>` - Buffer to save to
     ///
     /// <ins>Optional arguments</ins>
@@ -5527,6 +5609,8 @@ impl VipsImage {
     /// encoder: [`ForeignHeifEncoder`] -> Select encoder to use
     ///
     /// tune: `&str` -> Tuning parameters
+    ///
+    /// options: `&str` -> Encoder-specific options
     ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
@@ -5553,7 +5637,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveHeifTarget (heifsave_target), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha
+    /// VipsForeignSaveHeifTarget (heifsave_target), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha cicp
     ///
     /// target: `&VipsTarget` -> Target to save to
     pub fn heifsave_target(&self, target: &VipsTarget) -> Result<()> {
@@ -5573,7 +5657,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveHeifTarget (heifsave_target), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha
+    /// VipsForeignSaveHeifTarget (heifsave_target), save image in HEIF format, nocache (.heic, .heif), priority=0, rgb alpha cicp
     ///
     /// target: `&VipsTarget` -> Target to save to
     ///
@@ -5594,6 +5678,8 @@ impl VipsImage {
     /// encoder: [`ForeignHeifEncoder`] -> Select encoder to use
     ///
     /// tune: `&str` -> Tuning parameters
+    ///
+    /// options: `&str` -> Encoder-specific options
     ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
@@ -6847,7 +6933,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJp2kFile (jp2ksave), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0,
+    /// VipsForeignSaveJp2kFile (jp2ksave), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted,
     ///
     /// filename: `&str` -> Filename to save to
     pub fn jp2ksave(&self, filename: &str) -> Result<()> {
@@ -6867,7 +6953,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJp2kFile (jp2ksave), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0,
+    /// VipsForeignSaveJp2kFile (jp2ksave), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted,
     ///
     /// filename: `&str` -> Filename to save to
     ///
@@ -6907,7 +6993,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJp2kBuffer (jp2ksave_buffer), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0,
+    /// VipsForeignSaveJp2kBuffer (jp2ksave_buffer), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted,
     /// returns `Vec<u8>` - Buffer to save to
     pub fn jp2ksave_buffer(&self) -> Result<Vec<u8>> {
         let mut buffer_out = Vec::new();
@@ -6927,7 +7013,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJp2kBuffer (jp2ksave_buffer), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0,
+    /// VipsForeignSaveJp2kBuffer (jp2ksave_buffer), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted,
     /// returns `Vec<u8>` - Buffer to save to
     ///
     /// <ins>Optional arguments</ins>
@@ -6967,7 +7053,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJp2kTarget (jp2ksave_target), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0,
+    /// VipsForeignSaveJp2kTarget (jp2ksave_target), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted,
     ///
     /// target: `&VipsTarget` -> Target to save to
     pub fn jp2ksave_target(&self, target: &VipsTarget) -> Result<()> {
@@ -6987,7 +7073,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJp2kTarget (jp2ksave_target), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0,
+    /// VipsForeignSaveJp2kTarget (jp2ksave_target), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted,
     ///
     /// target: `&VipsTarget` -> Target to save to
     ///
@@ -7027,7 +7113,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=50, is_a, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=150, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// filename: `&str` -> Filename to load from
@@ -7052,7 +7138,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=50, is_a, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=150, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// filename: `&str` -> Filename to load from
@@ -7095,7 +7181,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadJpegBuffer (jpegload_buffer), load jpeg from buffer, priority=50, is_a_buffer, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadJpegBuffer (jpegload_buffer), load jpeg from buffer, priority=150, is_a_buffer, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// buffer: `&[u8]` -> Buffer to load from
@@ -7120,7 +7206,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadJpegBuffer (jpegload_buffer), load jpeg from buffer, priority=50, is_a_buffer, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadJpegBuffer (jpegload_buffer), load jpeg from buffer, priority=150, is_a_buffer, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// buffer: `&[u8]` -> Buffer to load from
@@ -7163,7 +7249,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadJpegSource (jpegload_source), load image from jpeg source, nocache, priority=50, is_a_source, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadJpegSource (jpegload_source), load image from jpeg source, nocache, priority=150, is_a_source, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// source: `&VipsSource` -> Source to load from
@@ -7188,7 +7274,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadJpegSource (jpegload_source), load image from jpeg source, nocache, priority=50, is_a_source, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadJpegSource (jpegload_source), load image from jpeg source, nocache, priority=150, is_a_source, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// source: `&VipsSource` -> Source to load from
@@ -7687,7 +7773,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJxlFile (jxlsave), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted,
+    /// VipsForeignSaveJxlFile (jxlsave), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted, mono rgb alpha cicp scrgb
     ///
     /// filename: `&str` -> Filename to save to
     pub fn jxlsave(&self, filename: &str) -> Result<()> {
@@ -7707,7 +7793,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJxlFile (jxlsave), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted,
+    /// VipsForeignSaveJxlFile (jxlsave), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted, mono rgb alpha cicp scrgb
     ///
     /// filename: `&str` -> Filename to save to
     ///
@@ -7724,6 +7810,10 @@ impl VipsImage {
     /// Q: `i32` -> Quality factor
     ///
     /// bitdepth: `i32` -> Bit depth
+    ///
+    /// interlace: `bool` -> Enable progressive (interlaced) encoding
+    ///
+    /// progressive: `bool` -> Enable progressive encoding
     ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
@@ -7749,7 +7839,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJxlBuffer (jxlsave_buffer), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted,
+    /// VipsForeignSaveJxlBuffer (jxlsave_buffer), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted, mono rgb alpha cicp scrgb
     /// returns `Vec<u8>` - Buffer to save to
     pub fn jxlsave_buffer(&self) -> Result<Vec<u8>> {
         let mut buffer_out = Vec::new();
@@ -7769,7 +7859,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJxlBuffer (jxlsave_buffer), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted,
+    /// VipsForeignSaveJxlBuffer (jxlsave_buffer), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted, mono rgb alpha cicp scrgb
     /// returns `Vec<u8>` - Buffer to save to
     ///
     /// <ins>Optional arguments</ins>
@@ -7785,6 +7875,10 @@ impl VipsImage {
     /// Q: `i32` -> Quality factor
     ///
     /// bitdepth: `i32` -> Bit depth
+    ///
+    /// interlace: `bool` -> Enable progressive (interlaced) encoding
+    ///
+    /// progressive: `bool` -> Enable progressive encoding
     ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
@@ -7811,7 +7905,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJxlTarget (jxlsave_target), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted,
+    /// VipsForeignSaveJxlTarget (jxlsave_target), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted, mono rgb alpha cicp scrgb
     ///
     /// target: `&VipsTarget` -> Target to save to
     pub fn jxlsave_target(&self, target: &VipsTarget) -> Result<()> {
@@ -7831,7 +7925,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSaveJxlTarget (jxlsave_target), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted,
+    /// VipsForeignSaveJxlTarget (jxlsave_target), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted, mono rgb alpha cicp scrgb
     ///
     /// target: `&VipsTarget` -> Target to save to
     ///
@@ -7848,6 +7942,10 @@ impl VipsImage {
     /// Q: `i32` -> Quality factor
     ///
     /// bitdepth: `i32` -> Bit depth
+    ///
+    /// interlace: `bool` -> Enable progressive (interlaced) encoding
+    ///
+    /// progressive: `bool` -> Enable progressive encoding
     ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
@@ -10759,7 +10857,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadOpenslideFile (openslideload), load file with OpenSlide (.svs, .vms, .vmu, .ndpi, .scn, .mrxs, .svslide, .tif, .bif, .dcm), priority=100, untrusted, is_a, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadOpenslideFile (openslideload), load file with OpenSlide (.svs, .vms, .vmu, .ndpi, .scn, .mrxs, .svslide, .tif, .bif, .dcm), priority=152, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// filename: `&str` -> Filename to load from
@@ -10784,7 +10882,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadOpenslideFile (openslideload), load file with OpenSlide (.svs, .vms, .vmu, .ndpi, .scn, .mrxs, .svslide, .tif, .bif, .dcm), priority=100, untrusted, is_a, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadOpenslideFile (openslideload), load file with OpenSlide (.svs, .vms, .vmu, .ndpi, .scn, .mrxs, .svslide, .tif, .bif, .dcm), priority=152, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// filename: `&str` -> Filename to load from
@@ -10831,7 +10929,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadOpenslideSource (openslideload_source), load source with OpenSlide, nocache, priority=100, untrusted, is_a_source, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadOpenslideSource (openslideload_source), load source with OpenSlide, nocache, priority=152, untrusted, is_a_source, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// source: `&VipsSource` -> Source to load from
@@ -10858,7 +10956,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadOpenslideSource (openslideload_source), load source with OpenSlide, nocache, priority=100, untrusted, is_a_source, get_flags, get_flags_filename, header, load
+    /// VipsForeignLoadOpenslideSource (openslideload_source), load source with OpenSlide, nocache, priority=152, untrusted, is_a_source, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
     /// source: `&VipsSource` -> Source to load from
@@ -11164,6 +11262,62 @@ impl VipsImage {
         )
     }
 
+    /// VipsPercentLum (percent_lum), find threshold for percent of pixels by BT.709 luminance
+    /// returns `f64` - Luminance value at the requested percentile in input unit
+    ///
+    /// percent: `f64` -> Percentile (0-100) of luminance to return
+    pub fn percent_lum(&self, percent: f64) -> Result<f64> {
+        let mut threshold_out: f64 = 0.0;
+        let vips_op_response = call(
+            "percent_lum",
+            VOption::new()
+                .set("in", self)
+                .set(
+                    "percent",
+                    percent,
+                )
+                .set(
+                    "threshold",
+                    &mut threshold_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            threshold_out,
+            Error::OperationError("PercentLum (vips_percent_lum) failed".to_string()),
+        )
+    }
+
+    /// VipsPercentLum (percent_lum), find threshold for percent of pixels by BT.709 luminance
+    /// returns `f64` - Luminance value at the requested percentile in input unit
+    ///
+    /// percent: `f64` -> Percentile (0-100) of luminance to return
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// max: `f64` -> Histogram upper bound in input unit; values above clamp to the top bin
+    pub fn percent_lum_with_opts(&self, percent: f64, option: VOption) -> Result<f64> {
+        let mut threshold_out: f64 = 0.0;
+        let vips_op_response = call(
+            "percent_lum",
+            option
+                .set("in", self)
+                .set(
+                    "percent",
+                    percent,
+                )
+                .set(
+                    "threshold",
+                    &mut threshold_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            threshold_out,
+            Error::OperationError("PercentLum (vips_percent_lum) failed".to_string()),
+        )
+    }
+
     /// VipsPerlin (perlin), make a perlin noise image
     /// returns `VipsImage` - Output image
     ///
@@ -11289,6 +11443,10 @@ impl VipsImage {
     ///
     /// <ins>Optional arguments</ins>
     ///
+    /// page: `i32` -> First page to load
+    ///
+    /// n: `i32` -> Number of pages to load, -1 for all
+    ///
     /// unlimited: `bool` -> Remove all denial of service limits
     ///
     /// flags: [`ForeignFlags`] -> Flags for this file
@@ -11352,6 +11510,10 @@ impl VipsImage {
     /// buffer: `&[u8]` -> Buffer to load from
     ///
     /// <ins>Optional arguments</ins>
+    ///
+    /// page: `i32` -> First page to load
+    ///
+    /// n: `i32` -> Number of pages to load, -1 for all
     ///
     /// unlimited: `bool` -> Remove all denial of service limits
     ///
@@ -11417,6 +11579,10 @@ impl VipsImage {
     ///
     /// <ins>Optional arguments</ins>
     ///
+    /// page: `i32` -> First page to load
+    ///
+    /// n: `i32` -> Number of pages to load, -1 for all
+    ///
     /// unlimited: `bool` -> Remove all denial of service limits
     ///
     /// flags: [`ForeignFlags`] -> Flags for this file
@@ -11449,7 +11615,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha
+    /// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha cicp
     ///
     /// filename: `&str` -> Filename to save to
     pub fn pngsave(&self, filename: &str) -> Result<()> {
@@ -11469,7 +11635,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha
+    /// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha cicp
     ///
     /// filename: `&str` -> Filename to save to
     ///
@@ -11515,7 +11681,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSavePngBuffer (pngsave_buffer), save image to buffer as png, nocache (.png), priority=0, mono rgb alpha
+    /// VipsForeignSavePngBuffer (pngsave_buffer), save image to buffer as png, nocache (.png), priority=0, mono rgb alpha cicp
     /// returns `Vec<u8>` - Buffer to save to
     pub fn pngsave_buffer(&self) -> Result<Vec<u8>> {
         let mut buffer_out = Vec::new();
@@ -11535,7 +11701,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSavePngBuffer (pngsave_buffer), save image to buffer as png, nocache (.png), priority=0, mono rgb alpha
+    /// VipsForeignSavePngBuffer (pngsave_buffer), save image to buffer as png, nocache (.png), priority=0, mono rgb alpha cicp
     /// returns `Vec<u8>` - Buffer to save to
     ///
     /// <ins>Optional arguments</ins>
@@ -11581,7 +11747,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSavePngTarget (pngsave_target), save image to target as PNG, nocache (.png), priority=0, mono rgb alpha
+    /// VipsForeignSavePngTarget (pngsave_target), save image to target as PNG, nocache (.png), priority=0, mono rgb alpha cicp
     ///
     /// target: `&VipsTarget` -> Target to save to
     pub fn pngsave_target(&self, target: &VipsTarget) -> Result<()> {
@@ -11601,7 +11767,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignSavePngTarget (pngsave_target), save image to target as PNG, nocache (.png), priority=0, mono rgb alpha
+    /// VipsForeignSavePngTarget (pngsave_target), save image to target as PNG, nocache (.png), priority=0, mono rgb alpha cicp
     ///
     /// target: `&VipsTarget` -> Target to save to
     ///
@@ -11971,6 +12137,8 @@ impl VipsImage {
     /// <ins>Optional arguments</ins>
     ///
     /// max_alpha: `f64` -> Maximum value of alpha channel
+    ///
+    /// uchar: `bool` -> Output should be uchar
     pub fn premultiply_with_opts(&self, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
@@ -12103,6 +12271,383 @@ impl VipsImage {
                 rows_out,
             ),
             Error::OperationError("Project (vips_project) failed".to_string()),
+        )
+    }
+
+    /// VipsProject (project), find image projections
+    /// Tuple (
+    /// VipsImage - Sums of columns
+    /// VipsImage - Sums of rows
+    ///)
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// combine: [`Combine`] -> Combine values with this
+    pub fn project_with_opts(
+        &self,
+        option: VOption,
+    ) -> Result<(
+        VipsImage,
+        VipsImage,
+    )> {
+        let mut columns_out = VipsImage::from(null_mut());
+        let mut rows_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "project",
+            option
+                .set("in", self)
+                .set(
+                    "columns",
+                    &mut columns_out,
+                )
+                .set(
+                    "rows",
+                    &mut rows_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            (
+                columns_out,
+                rows_out,
+            ),
+            Error::OperationError("Project (vips_project) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignLoadQoiFile (qoiload), load qoi from file (.qoi), priority=200, untrusted, get_flags, header, load
+    /// returns `VipsImage` - Output image
+    ///
+    /// filename: `&str` -> Filename to load from
+    pub fn qoiload(filename: &str) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "qoiload",
+            VOption::new()
+                .set(
+                    "filename",
+                    filename,
+                )
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("Qoiload (vips_qoiload) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignLoadQoiFile (qoiload), load qoi from file (.qoi), priority=200, untrusted, get_flags, header, load
+    /// returns `VipsImage` - Output image
+    ///
+    /// filename: `&str` -> Filename to load from
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// flags: [`ForeignFlags`] -> Flags for this file
+    ///
+    /// memory: `bool` -> Force open via memory
+    ///
+    /// access: [`Access`] -> Required access pattern for this file
+    ///
+    /// fail_on: [`FailOn`] -> Error level to fail on
+    ///
+    /// revalidate: `bool` -> Don't use a cached result for this operation
+    pub fn qoiload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "qoiload",
+            option
+                .set(
+                    "filename",
+                    filename,
+                )
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("Qoiload (vips_qoiload) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignLoadQoiBuffer (qoiload_buffer), load qoi from buffer (.qoi), priority=200, untrusted, is_a_buffer, get_flags, header, load
+    /// returns `VipsImage` - Output image
+    ///
+    /// buffer: `&[u8]` -> Buffer to load from
+    pub fn qoiload_buffer(buffer: &[u8]) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "qoiload_buffer",
+            VOption::new()
+                .set(
+                    "buffer",
+                    buffer,
+                )
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("QoiloadBuffer (vips_qoiload_buffer) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignLoadQoiBuffer (qoiload_buffer), load qoi from buffer (.qoi), priority=200, untrusted, is_a_buffer, get_flags, header, load
+    /// returns `VipsImage` - Output image
+    ///
+    /// buffer: `&[u8]` -> Buffer to load from
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// flags: [`ForeignFlags`] -> Flags for this file
+    ///
+    /// memory: `bool` -> Force open via memory
+    ///
+    /// access: [`Access`] -> Required access pattern for this file
+    ///
+    /// fail_on: [`FailOn`] -> Error level to fail on
+    ///
+    /// revalidate: `bool` -> Don't use a cached result for this operation
+    pub fn qoiload_buffer_with_opts(buffer: &[u8], option: VOption) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "qoiload_buffer",
+            option
+                .set(
+                    "buffer",
+                    buffer,
+                )
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("QoiloadBuffer (vips_qoiload_buffer) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignLoadQoiSource (qoiload_source), load qoi from source, nocache (.qoi), priority=200, untrusted, is_a_source, get_flags, header, load
+    /// returns `VipsImage` - Output image
+    ///
+    /// source: `&VipsSource` -> Source to load from
+    pub fn qoiload_source(source: &VipsSource) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "qoiload_source",
+            VOption::new()
+                .set(
+                    "source",
+                    source,
+                )
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("QoiloadSource (vips_qoiload_source) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignLoadQoiSource (qoiload_source), load qoi from source, nocache (.qoi), priority=200, untrusted, is_a_source, get_flags, header, load
+    /// returns `VipsImage` - Output image
+    ///
+    /// source: `&VipsSource` -> Source to load from
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// flags: [`ForeignFlags`] -> Flags for this file
+    ///
+    /// memory: `bool` -> Force open via memory
+    ///
+    /// access: [`Access`] -> Required access pattern for this file
+    ///
+    /// fail_on: [`FailOn`] -> Error level to fail on
+    ///
+    /// revalidate: `bool` -> Don't use a cached result for this operation
+    pub fn qoiload_source_with_opts(source: &VipsSource, option: VOption) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "qoiload_source",
+            option
+                .set(
+                    "source",
+                    source,
+                )
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("QoiloadSource (vips_qoiload_source) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignSaveQoiFile (qoisave), save image to file as QOI (.qoi), priority=0, untrusted, rgb alpha
+    ///
+    /// filename: `&str` -> Filename to save to
+    pub fn qoisave(&self, filename: &str) -> Result<()> {
+        let vips_op_response = call(
+            "qoisave",
+            VOption::new()
+                .set("in", self)
+                .set(
+                    "filename",
+                    filename,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            (),
+            Error::OperationError("Qoisave (vips_qoisave) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignSaveQoiFile (qoisave), save image to file as QOI (.qoi), priority=0, untrusted, rgb alpha
+    ///
+    /// filename: `&str` -> Filename to save to
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// keep: [`ForeignKeep`] -> Which metadata to retain
+    ///
+    /// background: `&[f64]` -> Background value
+    ///
+    /// page_height: `i32` -> Set page height for multipage save
+    ///
+    /// profile: `&str` -> Filename of ICC profile to embed
+    pub fn qoisave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+        let vips_op_response = call(
+            "qoisave",
+            option
+                .set("in", self)
+                .set(
+                    "filename",
+                    filename,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            (),
+            Error::OperationError("Qoisave (vips_qoisave) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignSaveQoiBuffer (qoisave_buffer), save image to buffer as QOI (.qoi), priority=0, untrusted, rgb alpha
+    /// returns `Vec<u8>` - Buffer to save to
+    pub fn qoisave_buffer(&self) -> Result<Vec<u8>> {
+        let mut buffer_out = Vec::new();
+        let vips_op_response = call(
+            "qoisave_buffer",
+            VOption::new()
+                .set("in", self)
+                .set(
+                    "buffer",
+                    &mut buffer_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            buffer_out,
+            Error::OperationError("QoisaveBuffer (vips_qoisave_buffer) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignSaveQoiBuffer (qoisave_buffer), save image to buffer as QOI (.qoi), priority=0, untrusted, rgb alpha
+    /// returns `Vec<u8>` - Buffer to save to
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// keep: [`ForeignKeep`] -> Which metadata to retain
+    ///
+    /// background: `&[f64]` -> Background value
+    ///
+    /// page_height: `i32` -> Set page height for multipage save
+    ///
+    /// profile: `&str` -> Filename of ICC profile to embed
+    pub fn qoisave_buffer_with_opts(&self, option: VOption) -> Result<Vec<u8>> {
+        let mut buffer_out = Vec::new();
+        let vips_op_response = call(
+            "qoisave_buffer",
+            option
+                .set("in", self)
+                .set(
+                    "buffer",
+                    &mut buffer_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            buffer_out,
+            Error::OperationError("QoisaveBuffer (vips_qoisave_buffer) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignSaveQoiTarget (qoisave_target), save image to target as QOI (.qoi), priority=0, untrusted, rgb alpha
+    ///
+    /// target: `&VipsTarget` -> Target to save to
+    pub fn qoisave_target(&self, target: &VipsTarget) -> Result<()> {
+        let vips_op_response = call(
+            "qoisave_target",
+            VOption::new()
+                .set("in", self)
+                .set(
+                    "target",
+                    target,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            (),
+            Error::OperationError("QoisaveTarget (vips_qoisave_target) failed".to_string()),
+        )
+    }
+
+    /// VipsForeignSaveQoiTarget (qoisave_target), save image to target as QOI (.qoi), priority=0, untrusted, rgb alpha
+    ///
+    /// target: `&VipsTarget` -> Target to save to
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// keep: [`ForeignKeep`] -> Which metadata to retain
+    ///
+    /// background: `&[f64]` -> Background value
+    ///
+    /// page_height: `i32` -> Set page height for multipage save
+    ///
+    /// profile: `&str` -> Filename of ICC profile to embed
+    pub fn qoisave_target_with_opts(&self, target: &VipsTarget, option: VOption) -> Result<()> {
+        let vips_op_response = call(
+            "qoisave_target",
+            option
+                .set("in", self)
+                .set(
+                    "target",
+                    target,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            (),
+            Error::OperationError("QoisaveTarget (vips_qoisave_target) failed".to_string()),
         )
     }
 
@@ -13524,6 +14069,56 @@ impl VipsImage {
         )
     }
 
+    /// VipsscRGB2CICP (scRGB2CICP), transform scRGB to CICP
+    /// returns `VipsImage` - Output image
+    pub fn scRGB2CICP(&self) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "scRGB2CICP",
+            VOption::new()
+                .set("in", self)
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("ScRgb2Cicp (vips_scRGB2CICP) failed".to_string()),
+        )
+    }
+
+    /// VipsscRGB2CICP (scRGB2CICP), transform scRGB to CICP
+    /// returns `VipsImage` - Output image
+    ///
+    /// <ins>Optional arguments</ins>
+    ///
+    /// colour_primaries: [`CICPColourPrimaries`] -> CICP colour primaries (H.273 Table 2)
+    ///
+    /// transfer_characteristics: [`CICPTransferCharacteristics`] -> CICP transfer characteristics (H.273 Table 3)
+    ///
+    /// matrix_coefficients: [`CICPMatrixCoefficients`] -> CICP matrix coefficients (H.273 Table 4)
+    ///
+    /// depth: `i32` -> Output device space depth in bits
+    pub fn scRGB2CICP_with_opts(&self, option: VOption) -> Result<VipsImage> {
+        let mut out_out = VipsImage::from(null_mut());
+        let vips_op_response = call(
+            "scRGB2CICP",
+            option
+                .set("in", self)
+                .set(
+                    "out",
+                    &mut out_out,
+                ),
+        )?;
+        utils::result(
+            vips_op_response,
+            out_out,
+            Error::OperationError("ScRgb2Cicp (vips_scRGB2CICP) failed".to_string()),
+        )
+    }
+
     /// VipsscRGB2XYZ (scRGB2XYZ), transform scRGB to XYZ
     /// returns `VipsImage` - Output image
     pub fn scRGB2XYZ(&self) -> Result<VipsImage> {
@@ -14223,6 +14818,10 @@ impl VipsImage {
     /// attention_y: `&mut i32` -> Vertical position of attention centre
     ///
     /// interesting: [`Interesting`] -> How to measure interestingness
+    ///
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest
+    ///
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest
     ///
     /// premultiplied: `bool` -> Input image already has premultiplied alpha
     pub fn smartcrop_with_opts(
@@ -14956,6 +15555,10 @@ impl VipsImage {
     ///
     /// crop: [`Interesting`] -> Reduce to fill target rectangle, then crop
     ///
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest for cropping
+    ///
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest for cropping
+    ///
     /// linear: `bool` -> Reduce in linear light
     ///
     /// input_profile: `&str` -> Fallback input profile
@@ -15040,6 +15643,10 @@ impl VipsImage {
     ///
     /// crop: [`Interesting`] -> Reduce to fill target rectangle, then crop
     ///
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest for cropping
+    ///
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest for cropping
+    ///
     /// linear: `bool` -> Reduce in linear light
     ///
     /// input_profile: `&str` -> Fallback input profile
@@ -15118,6 +15725,10 @@ impl VipsImage {
     /// no_rotate: `bool` -> Don't use orientation tags to rotate image upright
     ///
     /// crop: [`Interesting`] -> Reduce to fill target rectangle, then crop
+    ///
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest for cropping
+    ///
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest for cropping
     ///
     /// linear: `bool` -> Reduce in linear light
     ///
@@ -15199,6 +15810,10 @@ impl VipsImage {
     /// no_rotate: `bool` -> Don't use orientation tags to rotate image upright
     ///
     /// crop: [`Interesting`] -> Reduce to fill target rectangle, then crop
+    ///
+    /// interesting_x: `i32` -> Horizontal position of the specific point of interest for cropping
+    ///
+    /// interesting_y: `i32` -> Vertical position of the specific point of interest for cropping
     ///
     /// linear: `bool` -> Reduce in linear light
     ///
@@ -15880,27 +16495,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsUhdr2scRGB (uhdr2scRGB), transform uhdr to scRGB
-    /// returns `VipsImage` - Output image
-    pub fn uhdr2scRGB(&self) -> Result<VipsImage> {
-        let mut out_out = VipsImage::from(null_mut());
-        let vips_op_response = call(
-            "uhdr2scRGB",
-            VOption::new()
-                .set("in", self)
-                .set(
-                    "out",
-                    &mut out_out,
-                ),
-        )?;
-        utils::result(
-            vips_op_response,
-            out_out,
-            Error::OperationError("Uhdr2ScRgb (vips_uhdr2scRGB) failed".to_string()),
-        )
-    }
-
-    /// VipsForeignLoadUhdrFile (uhdrload), load a UHDR image (.jpg, .jpeg, .jpe, .jfif), priority=100, is_a, get_flags, header, load
+    /// VipsForeignLoadUhdrFile (uhdrload), load a UHDR image (.jpg, .jpeg, .jpe, .jfif), priority=151, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// filename: `&str` -> Filename to load from
@@ -15925,7 +16520,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadUhdrFile (uhdrload), load a UHDR image (.jpg, .jpeg, .jpe, .jfif), priority=100, is_a, get_flags, header, load
+    /// VipsForeignLoadUhdrFile (uhdrload), load a UHDR image (.jpg, .jpeg, .jpe, .jfif), priority=151, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// filename: `&str` -> Filename to load from
@@ -15964,7 +16559,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadUhdrBuffer (uhdrload_buffer), load a UHDR image, priority=100, is_a_buffer, get_flags, header, load
+    /// VipsForeignLoadUhdrBuffer (uhdrload_buffer), load a UHDR image, priority=151, is_a_buffer, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// buffer: `&[u8]` -> Buffer to load from
@@ -15989,7 +16584,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadUhdrBuffer (uhdrload_buffer), load a UHDR image, priority=100, is_a_buffer, get_flags, header, load
+    /// VipsForeignLoadUhdrBuffer (uhdrload_buffer), load a UHDR image, priority=151, is_a_buffer, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// buffer: `&[u8]` -> Buffer to load from
@@ -16028,7 +16623,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadUhdrSource (uhdrload_source), load a UHDR image, nocache, priority=100, is_a_source, get_flags, header, load
+    /// VipsForeignLoadUhdrSource (uhdrload_source), load a UHDR image, nocache, priority=151, is_a_source, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// source: `&VipsSource` -> Source to load from
@@ -16053,7 +16648,7 @@ impl VipsImage {
         )
     }
 
-    /// VipsForeignLoadUhdrSource (uhdrload_source), load a UHDR image, nocache, priority=100, is_a_source, get_flags, header, load
+    /// VipsForeignLoadUhdrSource (uhdrload_source), load a UHDR image, nocache, priority=151, is_a_source, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
     /// source: `&VipsSource` -> Source to load from
@@ -16122,6 +16717,26 @@ impl VipsImage {
     ///
     /// gainmap_scale_factor: `i32` -> The scale factor of base image to gainmap image
     ///
+    /// peak_brightness: `f64` -> Target display peak brightness in nits
+    ///
+    /// max_content_boost: `f64` -> Maximum content boost for the gainmap
+    ///
+    /// optimize_coding: `bool` -> Compute optimal Huffman coding tables
+    ///
+    /// interlace: `bool` -> Generate an interlaced (progressive) jpeg
+    ///
+    /// subsample_mode: [`ForeignSubsample`] -> Select chroma subsample operation mode
+    ///
+    /// trellis_quant: `bool` -> Apply trellis quantisation to each 8x8 block
+    ///
+    /// overshoot_deringing: `bool` -> Apply overshooting to samples with extreme values
+    ///
+    /// optimize_scans: `bool` -> Split spectrum of DCT coefficients into separate scans
+    ///
+    /// quant_table: `i32` -> Use predefined quantization table with given index
+    ///
+    /// restart_interval: `i32` -> Add restart markers every specified number of mcu
+    ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
     /// background: `&[f64]` -> Background value
@@ -16174,6 +16789,26 @@ impl VipsImage {
     /// Q: `i32` -> Q factor
     ///
     /// gainmap_scale_factor: `i32` -> The scale factor of base image to gainmap image
+    ///
+    /// peak_brightness: `f64` -> Target display peak brightness in nits
+    ///
+    /// max_content_boost: `f64` -> Maximum content boost for the gainmap
+    ///
+    /// optimize_coding: `bool` -> Compute optimal Huffman coding tables
+    ///
+    /// interlace: `bool` -> Generate an interlaced (progressive) jpeg
+    ///
+    /// subsample_mode: [`ForeignSubsample`] -> Select chroma subsample operation mode
+    ///
+    /// trellis_quant: `bool` -> Apply trellis quantisation to each 8x8 block
+    ///
+    /// overshoot_deringing: `bool` -> Apply overshooting to samples with extreme values
+    ///
+    /// optimize_scans: `bool` -> Split spectrum of DCT coefficients into separate scans
+    ///
+    /// quant_table: `i32` -> Use predefined quantization table with given index
+    ///
+    /// restart_interval: `i32` -> Add restart markers every specified number of mcu
     ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
@@ -16230,6 +16865,26 @@ impl VipsImage {
     ///
     /// gainmap_scale_factor: `i32` -> The scale factor of base image to gainmap image
     ///
+    /// peak_brightness: `f64` -> Target display peak brightness in nits
+    ///
+    /// max_content_boost: `f64` -> Maximum content boost for the gainmap
+    ///
+    /// optimize_coding: `bool` -> Compute optimal Huffman coding tables
+    ///
+    /// interlace: `bool` -> Generate an interlaced (progressive) jpeg
+    ///
+    /// subsample_mode: [`ForeignSubsample`] -> Select chroma subsample operation mode
+    ///
+    /// trellis_quant: `bool` -> Apply trellis quantisation to each 8x8 block
+    ///
+    /// overshoot_deringing: `bool` -> Apply overshooting to samples with extreme values
+    ///
+    /// optimize_scans: `bool` -> Split spectrum of DCT coefficients into separate scans
+    ///
+    /// quant_table: `i32` -> Use predefined quantization table with given index
+    ///
+    /// restart_interval: `i32` -> Add restart markers every specified number of mcu
+    ///
     /// keep: [`ForeignKeep`] -> Which metadata to retain
     ///
     /// background: `&[f64]` -> Background value
@@ -16282,6 +16937,8 @@ impl VipsImage {
     /// max_alpha: `f64` -> Maximum value of alpha channel
     ///
     /// alpha_band: `i32` -> Unpremultiply with this alpha
+    ///
+    /// uchar: `bool` -> Output should be uchar
     pub fn unpremultiply_with_opts(&self, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(

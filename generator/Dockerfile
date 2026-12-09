@@ -1,6 +1,6 @@
 FROM rust:1.92.0-slim
 
-ENV VIPS_VERSION=8.18.1
+ENV VIPS_VERSION=8.19.0
 
 RUN apt-get update -qq && apt-get install -qq -y \
   build-essential \
