@@ -1425,7 +1425,16 @@ impl VipsImage {
 impl VipsImage {
     // Call this before using the draw operations to make sure you have a memory image that can be modified.
     pub(crate) fn prepare_draw(&mut self) -> Result<()> {
-        let copied = self.copy_memory()?;
+        let copied = unsafe {
+            let result = bindings::vips_image_copy_draw(
+                self.image
+                    .ctx,
+            );
+            vips_image_result(
+                result,
+                Error::OperationError("Could not copy memory".to_string()),
+            )?
+        };
         self.image = copied.image;
         Ok(())
     }

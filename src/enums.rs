@@ -131,6 +131,112 @@ pub enum BlendMode {
     Difference = 23,
     ///  `Exclusion` -> VIPS_BLEND_MODE_EXCLUSION = 24
     Exclusion = 24,
+    ///  `Hue` -> VIPS_BLEND_MODE_HUE = 25
+    Hue = 25,
+    ///  `Saturation` -> VIPS_BLEND_MODE_SATURATION = 26
+    Saturation = 26,
+    ///  `Colour` -> VIPS_BLEND_MODE_COLOUR = 27
+    Colour = 27,
+    ///  `Luminosity` -> VIPS_BLEND_MODE_LUMINOSITY = 28
+    Luminosity = 28,
+}
+
+#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+pub enum CICPColourPrimaries {
+    ///  `Bt709` -> VIPS_CICP_COLOUR_PRIMARIES_BT709 = 1
+    Bt709 = 1,
+    ///  `Unspecified` -> VIPS_CICP_COLOUR_PRIMARIES_UNSPECIFIED = 2
+    Unspecified = 2,
+    ///  `Bt470M` -> VIPS_CICP_COLOUR_PRIMARIES_BT470M = 4
+    Bt470M = 4,
+    ///  `Bt470Bg` -> VIPS_CICP_COLOUR_PRIMARIES_BT470BG = 5
+    Bt470Bg = 5,
+    ///  `Bt601` -> VIPS_CICP_COLOUR_PRIMARIES_BT601 = 6
+    Bt601 = 6,
+    ///  `Smpte240` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE240 = 7
+    Smpte240 = 7,
+    ///  `GenericFilm` -> VIPS_CICP_COLOUR_PRIMARIES_GENERIC_FILM = 8
+    GenericFilm = 8,
+    ///  `Bt2020` -> VIPS_CICP_COLOUR_PRIMARIES_BT2020 = 9
+    Bt2020 = 9,
+    ///  `Smpte428` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE428 = 10
+    Smpte428 = 10,
+    ///  `DciP3` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE431 = 11
+    DciP3 = 11,
+    ///  `DisplayP3` -> VIPS_CICP_COLOUR_PRIMARIES_SMPTE432 = 12
+    DisplayP3 = 12,
+    ///  `Ebu3213` -> VIPS_CICP_COLOUR_PRIMARIES_EBU3213 = 22
+    Ebu3213 = 22,
+}
+
+#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+pub enum CICPMatrixCoefficients {
+    ///  `Rgb` -> VIPS_CICP_MATRIX_RGB = 0
+    Rgb = 0,
+    ///  `Bt709` -> VIPS_CICP_MATRIX_BT709 = 1
+    Bt709 = 1,
+    ///  `Unspecified` -> VIPS_CICP_MATRIX_UNSPECIFIED = 2
+    Unspecified = 2,
+    ///  `Fcc` -> VIPS_CICP_MATRIX_FCC = 4
+    Fcc = 4,
+    ///  `Bt470Bg` -> VIPS_CICP_MATRIX_BT470BG = 5
+    Bt470Bg = 5,
+    ///  `Bt601` -> VIPS_CICP_MATRIX_BT601 = 6
+    Bt601 = 6,
+    ///  `Smpte240` -> VIPS_CICP_MATRIX_SMPTE240 = 7
+    Smpte240 = 7,
+    ///  `Ycgco` -> VIPS_CICP_MATRIX_YCGCO = 8
+    Ycgco = 8,
+    ///  `Bt2020Ncl` -> VIPS_CICP_MATRIX_BT2020_NCL = 9
+    Bt2020Ncl = 9,
+    ///  `Bt2020Cl` -> VIPS_CICP_MATRIX_BT2020_CL = 10
+    Bt2020Cl = 10,
+    ///  `Smpte2085` -> VIPS_CICP_MATRIX_SMPTE2085 = 11
+    Smpte2085 = 11,
+    ///  `ChromaNcl` -> VIPS_CICP_MATRIX_CHROMA_NCL = 12
+    ChromaNcl = 12,
+    ///  `ChromaCl` -> VIPS_CICP_MATRIX_CHROMA_CL = 13
+    ChromaCl = 13,
+    ///  `Ictcp` -> VIPS_CICP_MATRIX_ICTCP = 14
+    Ictcp = 14,
+}
+
+#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+pub enum CICPTransferCharacteristics {
+    ///  `Bt709` -> VIPS_CICP_TRANSFER_BT709 = 1
+    Bt709 = 1,
+    ///  `Unspecified` -> VIPS_CICP_TRANSFER_UNSPECIFIED = 2
+    Unspecified = 2,
+    ///  `Bt470M` -> VIPS_CICP_TRANSFER_BT470M = 4
+    Bt470M = 4,
+    ///  `Bt470Bg` -> VIPS_CICP_TRANSFER_BT470BG = 5
+    Bt470Bg = 5,
+    ///  `Bt601` -> VIPS_CICP_TRANSFER_BT601 = 6
+    Bt601 = 6,
+    ///  `Smpte240` -> VIPS_CICP_TRANSFER_SMPTE240 = 7
+    Smpte240 = 7,
+    ///  `Linear` -> VIPS_CICP_TRANSFER_LINEAR = 8
+    Linear = 8,
+    ///  `Log100` -> VIPS_CICP_TRANSFER_LOG_100 = 9
+    Log100 = 9,
+    ///  `Log100Sqrt10` -> VIPS_CICP_TRANSFER_LOG_100_SQRT10 = 10
+    Log100Sqrt10 = 10,
+    ///  `Iec61966` -> VIPS_CICP_TRANSFER_IEC61966 = 11
+    Iec61966 = 11,
+    ///  `Bt1361` -> VIPS_CICP_TRANSFER_BT1361 = 12
+    Bt1361 = 12,
+    ///  `Srgb` -> VIPS_CICP_TRANSFER_SRGB = 13
+    Srgb = 13,
+    ///  `Bt202010Bit` -> VIPS_CICP_TRANSFER_BT2020_10BIT = 14
+    Bt202010Bit = 14,
+    ///  `Bt202012Bit` -> VIPS_CICP_TRANSFER_BT2020_12BIT = 15
+    Bt202012Bit = 15,
+    ///  `Pq` -> VIPS_CICP_TRANSFER_PQ = 16
+    Pq = 16,
+    ///  `Smpte428` -> VIPS_CICP_TRANSFER_SMPTE428 = 17
+    Smpte428 = 17,
+    ///  `Hlg` -> VIPS_CICP_TRANSFER_HLG = 18
+    Hlg = 18,
 }
 
 #[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
@@ -455,6 +561,8 @@ pub enum Interesting {
     High = 5,
     ///  `All` -> VIPS_INTERESTING_ALL = 6
     All = 6,
+    ///  `Specific` -> VIPS_INTERESTING_SPECIFIC = 7
+    Specific = 7,
 }
 
 #[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]

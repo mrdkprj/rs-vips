@@ -5,7 +5,7 @@
 [Latest Version]: https://img.shields.io/crates/v/rs-vips.svg
 [crates.io]: https://crates.io/crates/rs-vips
 
-Rust bindings for libvips. Generated from `version 8.18.1`.
+Rust bindings for libvips. Generated from `version 8.19.0`.
 
 This is a safe wrapper for [libvips](https://libvips.github.io/libvips/) C library. It is made on top of the C API and based on the introspection API results.
 
@@ -61,7 +61,7 @@ libvips is threaded and thread-safe.
 `VipsImage` struct is thread-safe as its underlying VipsImage object is immutable and can be shared between threads.  
 The exception is the drawing operations, such as `draw_circle()`. These operations modify their input image.  
 
-To ensure thread safety, this crate internally makes a copy of the image in memory before calling the draw operation by [vips_image_copy_memory](https://www.libvips.org/API/current/method.Image.copy_memory.html).  
+To ensure thread safety, this crate internally makes a copy of the image in memory before calling the draw operation by [vips_image_copy_draw](https://www.libvips.org/API/current/method.Image.copy_draw.html).  
 
 Be aware that `VipsImage` struct is not thread-safe at v0.6.0 and earlier. 
 
@@ -110,9 +110,8 @@ fn main() {
 ```
 
 ## Platform-specific notes
-### Windows
-Download dll (`libvips-42.dll`) and lib (`libvips.lib`) files from [libvips releases](https://github.com/libvips/libvips/releases) (e.g., `vips-dev-w64-web-8.17.0-static.zip`).  
-Place them in a folder and add the folder path to the library search path in your build script.  
+### Windows MSVC
+Use `vcpkg` or download dll (`libvips-42.dll`) and lib (`libvips.lib`) files from [libvips releases](https://github.com/libvips/libvips/releases) (e.g., `vips-dev-w64-web-8.17.0-static.zip`), place them in a folder and add the folder path to the library search path in your build script.  
 ```rust
 fn main() {
     println!("cargo:rustc-link-search=native={}", "/path/to/lib");

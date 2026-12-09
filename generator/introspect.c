@@ -109,7 +109,10 @@ show_argument(GParamSpec * pspec, VipsArgumentClass * argument_class) {
                 pspec_enum->flags_class->values[i].value_nick,
                 pspec_enum->flags_class->values[i].value_name);
         printf("%d\n", pspec_enum->default_value);
-    } else {
+    } else if (G_IS_PARAM_SPEC_POINTER(pspec) && strncmp(owner_name, "VipsDrawLine", 100) == 0) {
+        // Can't parse gpointer. So ignore for now.
+        printf("ignore this param\n");
+    }else {
         printf("unsupported type %s \n", name);
         vips_error_exit(NULL);
     }

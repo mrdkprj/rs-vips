@@ -980,10 +980,14 @@ fn parse_param(
     order: u8,
     prev: Option<String>,
     thread_unsafe: bool,
-) -> (
+) -> Option<(
     bool,
     Parameter,
-) {
+)> {
+    if param_list[3] == "ignore this param" {
+        return None;
+    }
+
     let (mut param_name, is_output) = if param_list[0].starts_with("OUTPUT:") {
         let splited: Vec<&str> = param_list[0]
             .split("OUTPUT:")
@@ -1150,7 +1154,7 @@ fn parse_param(
     };
     let name = if is_kebab_case(&param_name) { param_name.to_snake_case() } else { param_name };
     let vips_name = if is_kebab_case(&vips_name) { vips_name.to_snake_case() } else { vips_name };
-    (
+    Some((
         is_output,
         Parameter {
             order,
@@ -1160,7 +1164,7 @@ fn parse_param(
             param_type,
             is_output,
         },
-    )
+    ))
 }
 
 fn parse_output(output: String) -> Vec<Operation> {
@@ -1213,7 +1217,7 @@ fn parse_output(output: String) -> Vec<Operation> {
                     } else {
                         None
                     };
-                    let (is_output, param) = parse_param(
+                    if let Some((is_output, param)) = parse_param(
                         required_vals
                             .by_ref()
                             .take_while(|line| *line != "PARAM:")
@@ -1221,13 +1225,14 @@ fn parse_output(output: String) -> Vec<Operation> {
                         order,
                         prev,
                         thread_unsafe,
-                    );
-                    if is_output {
-                        output.push(param);
-                    } else {
-                        required.push(param);
+                    ) {
+                        if is_output {
+                            output.push(param);
+                        } else {
+                            required.push(param);
+                        }
+                        order += 1;
                     }
-                    order += 1;
                 }
 
                 let mut optionals = op_iter
@@ -1242,13 +1247,14 @@ fn parse_output(output: String) -> Vec<Operation> {
                         .take_while(|line| *line != "PARAM:")
                         .collect();
 
-                    let (_, param) = parse_param(
+                    if let Some((_, param)) = parse_param(
                         param_list,
                         0,
                         None,
                         thread_unsafe,
-                    );
-                    optional.push(param);
+                    ) {
+                        optional.push(param);
+                    }
                 }
 
                 Operation {
