@@ -68,7 +68,7 @@ Be aware that `VipsImage` struct is not thread-safe at v0.6.0 and earlier.
 ## Example
 
 ```rust
-use rs_vips::{voption::{VOption, Setter}, Vips, VipsImage};
+use rs_vips::{enums::ForeignSubsample, voption::{VOption, Setter}, Vips, VipsImage};
 
 fn main() {
     // this initializes the libvips library.
@@ -94,6 +94,7 @@ fn main() {
             .set("background", &[255.0])
             .set("strip", true)
             .set("interlace", true)
+            .set("subsample_mode", ForeignSubsample::Auto as i32)
             .set("optimize_scans", true)
             .set("optimize_coding", true),
     ) {
