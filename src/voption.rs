@@ -21,6 +21,7 @@ use crate::{
     },
     Result,
 };
+use num_enum::TryFromPrimitive;
 use std::{
     ffi::{c_char, c_int, c_void},
     mem::MaybeUninit,
@@ -610,8 +611,15 @@ impl<'a> VOption<'a> {
     }
 }
 
+mod private {
+    #[derive(Debug, Clone, Copy)]
+    pub enum Primitive {}
+    #[derive(Debug, Clone, Copy)]
+    pub enum Enum {}
+}
+
 /// Set the value of a name-value pair of VOption
-pub trait Setter<'a, T> {
+pub trait Setter<'a, T, Kind = private::Primitive> {
     fn set(self, name: &str, value: T) -> VOption<'a>;
     fn add(&mut self, name: &str, value: T);
 }
@@ -657,6 +665,32 @@ impl<'a> Setter<'a, i32> for VOption<'a> {
                 Pair::input(
                     name,
                     VipsValue::Int(value),
+                ),
+            );
+    }
+}
+
+// input enum
+impl<'a, T> Setter<'a, T, private::Enum> for VOption<'a>
+where
+    T: TryFromPrimitive + Into<i32>,
+{
+    fn set(mut self, name: &str, value: T) -> VOption<'a> {
+        self.options
+            .push(
+                Pair::input(
+                    name,
+                    VipsValue::Int(value.into()),
+                ),
+            );
+        self
+    }
+    fn add(&mut self, name: &str, value: T) {
+        self.options
+            .push(
+                Pair::input(
+                    name,
+                    VipsValue::Int(value.into()),
                 ),
             );
     }

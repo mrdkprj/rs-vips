@@ -1,7 +1,9 @@
 // (c) Copyright 2019-2025 OLX
 // (c) Copyright 2025 mrdkprj
+use num_enum::{IntoPrimitive, TryFromPrimitive};
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Access {
     ///  `Random` -> VIPS_ACCESS_RANDOM = 0
     Random = 0,
@@ -11,7 +13,8 @@ pub enum Access {
     SequentialUnbuffered = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Align {
     ///  `Low` -> VIPS_ALIGN_LOW = 0
     Low = 0,
@@ -21,7 +24,8 @@ pub enum Align {
     High = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Angle {
     ///  `D0` -> VIPS_ANGLE_D0 = 0
     D0 = 0,
@@ -33,7 +37,8 @@ pub enum Angle {
     D270 = 3,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Angle45 {
     ///  `D0` -> VIPS_ANGLE45_D0 = 0
     D0 = 0,
@@ -53,7 +58,8 @@ pub enum Angle45 {
     D315 = 7,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum BandFormat {
     ///  `Notset` -> VIPS_FORMAT_NOTSET = -1
     Notset = -1,
@@ -79,7 +85,8 @@ pub enum BandFormat {
     Dpcomplex = 9,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum BlendMode {
     ///  `Clear` -> VIPS_BLEND_MODE_CLEAR = 0
     Clear = 0,
@@ -141,7 +148,8 @@ pub enum BlendMode {
     Luminosity = 28,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum CICPColourPrimaries {
     ///  `Bt709` -> VIPS_CICP_COLOUR_PRIMARIES_BT709 = 1
     Bt709 = 1,
@@ -169,7 +177,8 @@ pub enum CICPColourPrimaries {
     Ebu3213 = 22,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum CICPMatrixCoefficients {
     ///  `Rgb` -> VIPS_CICP_MATRIX_RGB = 0
     Rgb = 0,
@@ -201,7 +210,8 @@ pub enum CICPMatrixCoefficients {
     Ictcp = 14,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum CICPTransferCharacteristics {
     ///  `Bt709` -> VIPS_CICP_TRANSFER_BT709 = 1
     Bt709 = 1,
@@ -239,7 +249,8 @@ pub enum CICPTransferCharacteristics {
     Hlg = 18,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Coding {
     ///  `Error` -> VIPS_CODING_ERROR = -1
     Error = -1,
@@ -251,7 +262,8 @@ pub enum Coding {
     Rad = 6,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Combine {
     ///  `Max` -> VIPS_COMBINE_MAX = 0
     Max = 0,
@@ -261,7 +273,8 @@ pub enum Combine {
     Min = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum CombineMode {
     ///  `Set` -> VIPS_COMBINE_MODE_SET = 0
     Set = 0,
@@ -269,7 +282,8 @@ pub enum CombineMode {
     Add = 1,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum CompassDirection {
     ///  `Centre` -> VIPS_COMPASS_DIRECTION_CENTRE = 0
     Centre = 0,
@@ -291,7 +305,8 @@ pub enum CompassDirection {
     NorthWest = 8,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Direction {
     ///  `Horizontal` -> VIPS_DIRECTION_HORIZONTAL = 0
     Horizontal = 0,
@@ -299,7 +314,8 @@ pub enum Direction {
     Vertical = 1,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Extend {
     ///  `Black` -> VIPS_EXTEND_BLACK = 0
     Black = 0,
@@ -315,7 +331,8 @@ pub enum Extend {
     Background = 5,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum FailOn {
     ///  `None` -> VIPS_FAIL_ON_NONE = 0
     None = 0,
@@ -327,7 +344,8 @@ pub enum FailOn {
     Warning = 3,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignDzContainer {
     ///  `Fs` -> VIPS_FOREIGN_DZ_CONTAINER_FS = 0
     Fs = 0,
@@ -337,7 +355,8 @@ pub enum ForeignDzContainer {
     Szi = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignDzDepth {
     ///  `Onepixel` -> VIPS_FOREIGN_DZ_DEPTH_ONEPIXEL = 0
     Onepixel = 0,
@@ -347,7 +366,8 @@ pub enum ForeignDzDepth {
     One = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignDzLayout {
     ///  `Dz` -> VIPS_FOREIGN_DZ_LAYOUT_DZ = 0
     Dz = 0,
@@ -361,7 +381,8 @@ pub enum ForeignDzLayout {
     Iiif3 = 4,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignFlags {
     ///  `None` -> VIPS_FOREIGN_NONE = 0
     None = 0,
@@ -375,7 +396,8 @@ pub enum ForeignFlags {
     All = 7,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignHeifCompression {
     ///  `Hevc` -> VIPS_FOREIGN_HEIF_COMPRESSION_HEVC = 1
     Hevc = 1,
@@ -387,7 +409,8 @@ pub enum ForeignHeifCompression {
     Av1 = 4,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignHeifEncoder {
     ///  `Auto` -> VIPS_FOREIGN_HEIF_ENCODER_AUTO = 0
     Auto = 0,
@@ -401,7 +424,8 @@ pub enum ForeignHeifEncoder {
     X265 = 4,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignKeep {
     ///  `None` -> VIPS_FOREIGN_KEEP_NONE = 0
     None = 0,
@@ -421,7 +445,8 @@ pub enum ForeignKeep {
     All = 63,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignPdfPageBox {
     ///  `Medum` -> VIPS_FOREIGN_PDF_PAGE_BOX_MEDIA = 0
     Medum = 0,
@@ -435,7 +460,8 @@ pub enum ForeignPdfPageBox {
     Art = 4,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignPngFilter {
     ///  `None` -> VIPS_FOREIGN_PNG_FILTER_NONE = 8
     None = 8,
@@ -451,7 +477,8 @@ pub enum ForeignPngFilter {
     All = 248,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignPpmFormat {
     ///  `Pbm` -> VIPS_FOREIGN_PPM_FORMAT_PBM = 0
     Pbm = 0,
@@ -465,7 +492,8 @@ pub enum ForeignPpmFormat {
     Pnm = 4,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignSubsample {
     ///  `Auto` -> VIPS_FOREIGN_SUBSAMPLE_AUTO = 0
     Auto = 0,
@@ -475,7 +503,8 @@ pub enum ForeignSubsample {
     Off = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignTiffCompression {
     ///  `None` -> VIPS_FOREIGN_TIFF_COMPRESSION_NONE = 0
     None = 0,
@@ -497,7 +526,8 @@ pub enum ForeignTiffCompression {
     Jp2K = 8,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignTiffPredictor {
     ///  `None` -> VIPS_FOREIGN_TIFF_PREDICTOR_NONE = 1
     None = 1,
@@ -507,7 +537,8 @@ pub enum ForeignTiffPredictor {
     Float = 3,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignTiffResunit {
     ///  `Cm` -> VIPS_FOREIGN_TIFF_RESUNIT_CM = 0
     Cm = 0,
@@ -515,7 +546,8 @@ pub enum ForeignTiffResunit {
     Inch = 1,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum ForeignWebpPreset {
     ///  `Default` -> VIPS_FOREIGN_WEBP_PRESET_DEFAULT = 0
     Default = 0,
@@ -531,7 +563,8 @@ pub enum ForeignWebpPreset {
     Text = 5,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Intent {
     ///  `Perceptual` -> VIPS_INTENT_PERCEPTUAL = 0
     Perceptual = 0,
@@ -545,7 +578,8 @@ pub enum Intent {
     Auto = 32,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Interesting {
     ///  `None` -> VIPS_INTERESTING_NONE = 0
     None = 0,
@@ -565,7 +599,8 @@ pub enum Interesting {
     Specific = 7,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Interpretation {
     ///  `Error` -> VIPS_INTERPRETATION_ERROR = -1
     Error = -1,
@@ -613,7 +648,8 @@ pub enum Interpretation {
     Oklch = 31,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Kernel {
     ///  `Nearest` -> VIPS_KERNEL_NEAREST = 0
     Nearest = 0,
@@ -633,7 +669,8 @@ pub enum Kernel {
     Mks2021 = 7,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationBoolean {
     ///  `And` -> VIPS_OPERATION_BOOLEAN_AND = 0
     And = 0,
@@ -647,7 +684,8 @@ pub enum OperationBoolean {
     Rshift = 4,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationComplex {
     ///  `Polar` -> VIPS_OPERATION_COMPLEX_POLAR = 0
     Polar = 0,
@@ -657,13 +695,15 @@ pub enum OperationComplex {
     Conj = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationComplex2 {
     ///  `CrossPhase` -> VIPS_OPERATION_COMPLEX2_CROSS_PHASE = 0
     CrossPhase = 0,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationComplexget {
     ///  `Real` -> VIPS_OPERATION_COMPLEXGET_REAL = 0
     Real = 0,
@@ -671,7 +711,8 @@ pub enum OperationComplexget {
     Imag = 1,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationMath {
     ///  `Sin` -> VIPS_OPERATION_MATH_SIN = 0
     Sin = 0,
@@ -707,7 +748,8 @@ pub enum OperationMath {
     Atanh = 15,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationMath2 {
     ///  `Pow` -> VIPS_OPERATION_MATH2_POW = 0
     Pow = 0,
@@ -717,7 +759,8 @@ pub enum OperationMath2 {
     Atan2 = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationMorphology {
     ///  `Erode` -> VIPS_OPERATION_MORPHOLOGY_ERODE = 0
     Erode = 0,
@@ -725,7 +768,8 @@ pub enum OperationMorphology {
     Dilate = 1,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationRelational {
     ///  `Equal` -> VIPS_OPERATION_RELATIONAL_EQUAL = 0
     Equal = 0,
@@ -741,7 +785,8 @@ pub enum OperationRelational {
     Moreeq = 5,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum OperationRound {
     ///  `Rint` -> VIPS_OPERATION_ROUND_RINT = 0
     Rint = 0,
@@ -751,7 +796,8 @@ pub enum OperationRound {
     Floor = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum PCS {
     ///  `Lab` -> VIPS_PCS_LAB = 0
     Lab = 0,
@@ -759,7 +805,8 @@ pub enum PCS {
     Xyz = 1,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Precision {
     ///  `Integer` -> VIPS_PRECISION_INTEGER = 0
     Integer = 0,
@@ -769,7 +816,8 @@ pub enum Precision {
     Approximate = 2,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum RegionShrink {
     ///  `Mean` -> VIPS_REGION_SHRINK_MEAN = 0
     Mean = 0,
@@ -785,7 +833,8 @@ pub enum RegionShrink {
     Nearest = 5,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum SdfShape {
     ///  `Circle` -> VIPS_SDF_SHAPE_CIRCLE = 0
     Circle = 0,
@@ -797,7 +846,8 @@ pub enum SdfShape {
     Line = 3,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum Size {
     ///  `Both` -> VIPS_SIZE_BOTH = 0
     Both = 0,
@@ -809,7 +859,8 @@ pub enum Size {
     Force = 3,
 }
 
-#[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+#[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+#[repr(i32)]
 pub enum TextWrap {
     ///  `Word` -> VIPS_TEXT_WRAP_WORD = 0
     Word = 0,

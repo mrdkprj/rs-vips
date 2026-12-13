@@ -11,7 +11,6 @@ use crate::{
     voption::{call, call_option_string_, Setter, VOption},
     Result, VipsSource, VipsTarget,
 };
-use num_traits::{FromPrimitive, ToPrimitive};
 use std::{
     ffi::{c_char, c_int, c_void, CStr},
     fmt,
@@ -299,26 +298,20 @@ impl VipsImage {
         format: BandFormat,
     ) -> Result<VipsImage> {
         unsafe {
-            if let Some(format) = format.to_i32() {
-                let res = bindings::vips_image_new_from_memory(
-                    buffer.as_ptr() as *const c_void,
-                    buffer.len(),
-                    width,
-                    height,
-                    bands,
-                    format,
-                );
-                vips_image_result(
-                    res,
-                    Error::InitializationError(
-                        "Could not initialise VipsImage from memory".to_string(),
-                    ),
-                )
-            } else {
-                Err(Error::InitializationError(
-                    "Invalid BandFormat. Please file a bug report, as this should never happen.".to_string(),
-                ))
-            }
+            let res = bindings::vips_image_new_from_memory(
+                buffer.as_ptr() as *const c_void,
+                buffer.len(),
+                width,
+                height,
+                bands,
+                format.into(),
+            );
+            vips_image_result(
+                res,
+                Error::InitializationError(
+                    "Could not initialise VipsImage from memory".to_string(),
+                ),
+            )
         }
     }
 
@@ -331,26 +324,20 @@ impl VipsImage {
         format: BandFormat,
     ) -> Result<VipsImage> {
         unsafe {
-            if let Some(format) = format.to_i32() {
-                let res = bindings::vips_image_new_from_memory_copy(
-                    buffer.as_ptr() as *const c_void,
-                    buffer.len(),
-                    width,
-                    height,
-                    bands,
-                    format,
-                );
-                vips_image_result(
-                    res,
-                    Error::InitializationError(
-                        "Could not initialise VipsImage from memory".to_string(),
-                    ),
-                )
-            } else {
-                Err(Error::InitializationError(
-                    "Invalid BandFormat. Please file a bug report, as this should never happen.".to_string(),
-                ))
-            }
+            let res = bindings::vips_image_new_from_memory_copy(
+                buffer.as_ptr() as *const c_void,
+                buffer.len(),
+                width,
+                height,
+                bands,
+                format.into(),
+            );
+            vips_image_result(
+                res,
+                Error::InitializationError(
+                    "Could not initialise VipsImage from memory".to_string(),
+                ),
+            )
         }
     }
 
@@ -628,8 +615,8 @@ impl VipsImage {
                 self.image
                     .ctx,
             );
-            let format_enum = FromPrimitive::from_i32(res);
-            format_enum.ok_or(Error::IOError("Could get format from image".to_string()))
+            let format_enum = Coding::try_from(res);
+            format_enum.map_err(|_| Error::IOError("Could get format from image".to_string()))
         }
     }
 
@@ -639,8 +626,8 @@ impl VipsImage {
                 self.image
                     .ctx,
             );
-            let format_enum = FromPrimitive::from_i32(res);
-            format_enum.ok_or(Error::IOError("Could get format from image".to_string()))
+            let format_enum = BandFormat::try_from(res);
+            format_enum.map_err(|_| Error::IOError("Could get format from image".to_string()))
         }
     }
 
@@ -650,8 +637,8 @@ impl VipsImage {
                 self.image
                     .ctx,
             );
-            let format_enum = FromPrimitive::from_i32(res);
-            format_enum.ok_or(Error::IOError("Could get format from image".to_string()))
+            let format_enum = BandFormat::try_from(res);
+            format_enum.map_err(|_| Error::IOError("Could get format from image".to_string()))
         }
     }
 
@@ -670,8 +657,8 @@ impl VipsImage {
                 self.image
                     .ctx,
             );
-            let format_enum = FromPrimitive::from_i32(res);
-            format_enum.ok_or(Error::IOError("Could get format from image".to_string()))
+            let format_enum = Interpretation::try_from(res);
+            format_enum.map_err(|_| Error::IOError("Could get format from image".to_string()))
         }
     }
 
@@ -681,8 +668,8 @@ impl VipsImage {
                 self.image
                     .ctx,
             );
-            let format_enum = FromPrimitive::from_i32(res);
-            format_enum.ok_or(Error::IOError("Could get format from image".to_string()))
+            let format_enum = Interpretation::try_from(res);
+            format_enum.map_err(|_| Error::IOError("Could get format from image".to_string()))
         }
     }
 
@@ -1012,8 +999,8 @@ impl VipsImage {
                 &mut out_bands,
                 &mut out_format,
             );
-            let format_enum = FromPrimitive::from_i32(out_format);
-            if let Some(format_enum) = format_enum {
+            let format_enum = BandFormat::try_from(out_format);
+            if let Ok(format_enum) = format_enum {
                 utils::result(
                     res,
                     (

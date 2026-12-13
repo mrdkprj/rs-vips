@@ -47,7 +47,7 @@
 //! ### Example
 //!
 //! ```no_run
-//! use rs_vips::{voption::{VOption, Setter}, Vips, VipsImage};
+//! use rs_vips::{enums::ForeignSubsample, voption::{VOption, Setter}, Vips, VipsImage};
 //!
 //! fn main() {
 //!     // this initializes the libvips library.
@@ -73,6 +73,7 @@
 //!             .set("background", &[255.0])
 //!             .set("strip", true)
 //!             .set("interlace", true)
+//!             .set("subsample_mode", ForeignSubsample::Auto as i32)
 //!             .set("optimize_scans", true)
 //!             .set("optimize_coding", true),
 //!     ) {
@@ -92,9 +93,6 @@
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
 #![allow(improper_ctypes)]
-#[macro_use]
-extern crate num_derive;
-extern crate num_traits;
 
 pub mod bindings;
 mod connection;

@@ -930,7 +930,8 @@ impl ParamType {
                     .join("\n");
                 format!(
                     r#"
-                #[derive(Copy, Clone, Debug, FromPrimitive, ToPrimitive, PartialEq, PartialOrd)]
+                #[derive(Copy, Clone, Debug, TryFromPrimitive, IntoPrimitive, PartialEq, PartialOrd)]
+                #[repr(i32)]
                 pub enum {} {{
                     {}
                 }}
@@ -1490,6 +1491,7 @@ fn generate_opts_and_enums(out_path: PathBuf) {
         r#"
             // (c) Copyright 2019-2025 OLX
             // (c) Copyright 2025 mrdkprj
+            use num_enum::{{IntoPrimitive, TryFromPrimitive}};
             {}
         "#,
         enums.join("\n"),
@@ -1524,7 +1526,7 @@ fn main() {
         .raw_line("#![allow(clippy::all)]")
         // ignore warnings
         .raw_line("#![allow(warnings)]")
-        // replace c_long with rust type
+        // replace c type with rust type
         .raw_line("pub type size_t = usize;")
         .raw_line("pub type gint64 = i64;")
         .raw_line("pub type guint64 = u64;")

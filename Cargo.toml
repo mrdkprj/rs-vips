@@ -11,8 +11,7 @@ categories = ["multimedia::images", "multimedia::encoding", "graphics"]
 exclude = ["generator"]
 
 [dependencies]
-num-traits = "0.2"
-num-derive = "0.4.2"
+num_enum = "0.7"
 
 [build-dependencies]
 pkg-config = "0.3"
