@@ -33,7 +33,7 @@ show_argument(GParamSpec * pspec, VipsArgumentClass * argument_class) {
     printf("%s\n", g_param_spec_get_blurb(pspec));
 
     if (g_type_is_a(otype, VIPS_TYPE_IMAGE))
-        printf("VipsImage\n");
+        printf("VipsImage:%d\n", argument_class->flags);
     else if (g_type_is_a(otype, VIPS_TYPE_OBJECT) &&
         (oclass = g_type_class_ref(otype))) {
         const char * name;

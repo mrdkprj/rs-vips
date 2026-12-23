@@ -2848,6 +2848,7 @@ impl VipsImage {
     }
 
     /// VipsDrawCircle (draw_circle), draw a circle on an image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// ink: `&[f64]` -> Color for pixels
     ///
@@ -2856,14 +2857,14 @@ impl VipsImage {
     /// cy: `i32` -> Centre of draw_circle
     ///
     /// radius: `i32` -> Radius in pixels
-    pub fn draw_circle(&mut self, ink: &[f64], cx: i32, cy: i32, radius: i32) -> Result<()> {
-        self.prepare_draw()?;
+    pub fn draw_circle(&self, ink: &[f64], cx: i32, cy: i32, radius: i32) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_circle",
             VOption::new()
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("ink", ink)
                 .set("cx", cx)
@@ -2875,12 +2876,13 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawCircle (vips_draw_circle) failed".to_string()),
         )
     }
 
     /// VipsDrawCircle (draw_circle), draw a circle on an image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// ink: `&[f64]` -> Color for pixels
     ///
@@ -2894,20 +2896,20 @@ impl VipsImage {
     ///
     /// fill: `bool` -> Draw a solid object
     pub fn draw_circle_with_opts(
-        &mut self,
+        &self,
         ink: &[f64],
         cx: i32,
         cy: i32,
         radius: i32,
         option: VOption,
-    ) -> Result<()> {
-        self.prepare_draw()?;
+    ) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_circle",
             option
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("ink", ink)
                 .set("cx", cx)
@@ -2919,26 +2921,27 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawCircle (vips_draw_circle) failed".to_string()),
         )
     }
 
     /// VipsDrawFlood (draw_flood), flood-fill an area, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// ink: `&[f64]` -> Color for pixels
     ///
     /// x: `i32` -> DrawFlood start point
     ///
     /// y: `i32` -> DrawFlood start point
-    pub fn draw_flood(&mut self, ink: &[f64], x: i32, y: i32) -> Result<()> {
-        self.prepare_draw()?;
+    pub fn draw_flood(&self, ink: &[f64], x: i32, y: i32) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_flood",
             VOption::new()
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("ink", ink)
                 .set("x", x)
@@ -2946,12 +2949,13 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawFlood (vips_draw_flood) failed".to_string()),
         )
     }
 
     /// VipsDrawFlood (draw_flood), flood-fill an area, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// ink: `&[f64]` -> Color for pixels
     ///
@@ -2961,7 +2965,7 @@ impl VipsImage {
     ///
     /// <ins>Optional arguments</ins>
     ///
-    /// test: `` -> Test pixels in this image
+    /// test: `&VipsImage` -> Test pixels in this image
     ///
     /// equal: `bool` -> DrawFlood while equal to edge
     ///
@@ -2973,19 +2977,19 @@ impl VipsImage {
     ///
     /// height: `&mut i32` -> Height of modified area
     pub fn draw_flood_with_opts(
-        &mut self,
+        &self,
         ink: &[f64],
         x: i32,
         y: i32,
         option: VOption,
-    ) -> Result<()> {
-        self.prepare_draw()?;
+    ) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_flood",
             option
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("ink", ink)
                 .set("x", x)
@@ -2993,26 +2997,27 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawFlood (vips_draw_flood) failed".to_string()),
         )
     }
 
     /// VipsDrawImage (draw_image), paint an image into another image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// sub: `&VipsImage` -> Sub-image to insert into main image
     ///
     /// x: `i32` -> Draw image here
     ///
     /// y: `i32` -> Draw image here
-    pub fn draw_image(&mut self, sub: &VipsImage, x: i32, y: i32) -> Result<()> {
-        self.prepare_draw()?;
+    pub fn draw_image(&self, sub: &VipsImage, x: i32, y: i32) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_image",
             VOption::new()
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("sub", sub)
                 .set("x", x)
@@ -3020,12 +3025,13 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawImage (vips_draw_image) failed".to_string()),
         )
     }
 
     /// VipsDrawImage (draw_image), paint an image into another image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// sub: `&VipsImage` -> Sub-image to insert into main image
     ///
@@ -3037,19 +3043,19 @@ impl VipsImage {
     ///
     /// mode: [`CombineMode`] -> Combining mode
     pub fn draw_image_with_opts(
-        &mut self,
+        &self,
         sub: &VipsImage,
         x: i32,
         y: i32,
         option: VOption,
-    ) -> Result<()> {
-        self.prepare_draw()?;
+    ) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_image",
             option
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("sub", sub)
                 .set("x", x)
@@ -3057,12 +3063,13 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawImage (vips_draw_image) failed".to_string()),
         )
     }
 
     /// VipsDrawLine (draw_line), draw a line on an image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// ink: `&[f64]` -> Color for pixels
     ///
@@ -3073,14 +3080,14 @@ impl VipsImage {
     /// x2: `i32` -> End of draw_line
     ///
     /// y2: `i32` -> End of draw_line
-    pub fn draw_line(&mut self, ink: &[f64], x1: i32, y1: i32, x2: i32, y2: i32) -> Result<()> {
-        self.prepare_draw()?;
+    pub fn draw_line(&self, ink: &[f64], x1: i32, y1: i32, x2: i32, y2: i32) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_line",
             VOption::new()
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("ink", ink)
                 .set("x1", x1)
@@ -3090,12 +3097,13 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawLine (vips_draw_line) failed".to_string()),
         )
     }
 
     /// VipsDrawMask (draw_mask), draw a mask on an image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// ink: `&[f64]` -> Color for pixels
     ///
@@ -3104,14 +3112,14 @@ impl VipsImage {
     /// x: `i32` -> Draw mask here
     ///
     /// y: `i32` -> Draw mask here
-    pub fn draw_mask(&mut self, ink: &[f64], mask: &VipsImage, x: i32, y: i32) -> Result<()> {
-        self.prepare_draw()?;
+    pub fn draw_mask(&self, ink: &[f64], mask: &VipsImage, x: i32, y: i32) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_mask",
             VOption::new()
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("ink", ink)
                 .set(
@@ -3123,12 +3131,13 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawMask (vips_draw_mask) failed".to_string()),
         )
     }
 
     /// VipsDrawRect (draw_rect), paint a rectangle on an image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// ink: `&[f64]` -> Color for pixels
     ///
@@ -3140,20 +3149,20 @@ impl VipsImage {
     ///
     /// height: `i32` -> Rect to fill
     pub fn draw_rect(
-        &mut self,
+        &self,
         ink: &[f64],
         left: i32,
         top: i32,
         width: i32,
         height: i32,
-    ) -> Result<()> {
-        self.prepare_draw()?;
+    ) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_rect",
             VOption::new()
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("ink", ink)
                 .set(
@@ -3172,12 +3181,13 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawRect (vips_draw_rect) failed".to_string()),
         )
     }
 
     /// VipsDrawRect (draw_rect), paint a rectangle on an image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// ink: `&[f64]` -> Color for pixels
     ///
@@ -3193,21 +3203,21 @@ impl VipsImage {
     ///
     /// fill: `bool` -> Draw a solid object
     pub fn draw_rect_with_opts(
-        &mut self,
+        &self,
         ink: &[f64],
         left: i32,
         top: i32,
         width: i32,
         height: i32,
         option: VOption,
-    ) -> Result<()> {
-        self.prepare_draw()?;
+    ) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_rect",
             option
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set("ink", ink)
                 .set(
@@ -3226,12 +3236,13 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawRect (vips_draw_rect) failed".to_string()),
         )
     }
 
     /// VipsDrawSmudge (draw_smudge), blur a rectangle on an image, nocache
+    /// returns `VipsImage` - Image to draw on
     ///
     /// left: `i32` -> Rect to fill
     ///
@@ -3240,14 +3251,14 @@ impl VipsImage {
     /// width: `i32` -> Rect to fill
     ///
     /// height: `i32` -> Rect to fill
-    pub fn draw_smudge(&mut self, left: i32, top: i32, width: i32, height: i32) -> Result<()> {
-        self.prepare_draw()?;
+    pub fn draw_smudge(&self, left: i32, top: i32, width: i32, height: i32) -> Result<VipsImage> {
+        let mut image_out = self.prepare_draw()?;
         let vips_op_response = call(
             "draw_smudge",
             VOption::new()
                 .set(
                     "image",
-                    self,
+                    &mut image_out,
                 )
                 .set(
                     "left",
@@ -3265,7 +3276,7 @@ impl VipsImage {
         )?;
         utils::result(
             vips_op_response,
-            (),
+            image_out,
             Error::OperationError("DrawSmudge (vips_draw_smudge) failed".to_string()),
         )
     }
@@ -8073,7 +8084,7 @@ impl VipsImage {
 
     /// VipsLineCache (linecache), cache an image as a set of lines
     /// returns `VipsImage` - Output image
-    pub fn linecache(&mut self) -> Result<VipsImage> {
+    pub fn linecache(&self) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "linecache",
@@ -8103,7 +8114,7 @@ impl VipsImage {
     /// threaded: `bool` -> Allow threaded access
     ///
     /// persistent: `bool` -> Keep cache between evaluations
-    pub fn linecache_with_opts(&mut self, option: VOption) -> Result<VipsImage> {
+    pub fn linecache_with_opts(&self, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "linecache",
@@ -16341,7 +16352,7 @@ impl VipsImage {
 
     /// VipsTileCache (tilecache), cache an image as a set of tiles
     /// returns `VipsImage` - Output image
-    pub fn tilecache(&mut self) -> Result<VipsImage> {
+    pub fn tilecache(&self) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "tilecache",
@@ -16375,7 +16386,7 @@ impl VipsImage {
     /// threaded: `bool` -> Allow threaded access
     ///
     /// persistent: `bool` -> Keep cache between evaluations
-    pub fn tilecache_with_opts(&mut self, option: VOption) -> Result<VipsImage> {
+    pub fn tilecache_with_opts(&self, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "tilecache",
@@ -17985,7 +17996,7 @@ impl VipsImage {
     /// returns `VipsImage` - Output image
     ///
     /// other: `VipsImage` -> Input images
-    pub fn bandjoin_with(self, other: VipsImage) -> Result<VipsImage> {
+    pub fn bandjoin2(self, other: VipsImage) -> Result<VipsImage> {
         Self::bandjoin(&[self, other])
     }
 

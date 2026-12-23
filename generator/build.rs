@@ -32,16 +32,6 @@ fn to_class_case(str: &str) -> String {
     }
 }
 
-// Check if an operation can be thread-unsafe
-// vips_draw_*, vips_system, vips_linecache, vips_tilecache
-fn is_thread_unsafe(name: &str) -> bool {
-    is_draw_operation(name) || name.starts_with("system") || name.contains("cache")
-}
-
-fn is_draw_operation(name: &str) -> bool {
-    name.starts_with("draw")
-}
-
 impl Operation {
     fn doc_base(&self) -> String {
         format!(
@@ -159,18 +149,11 @@ impl Operation {
     }
 
     fn get_variables(&self) -> String {
-        let mut variables = self
-            .output
+        self.output
             .iter()
             .map(|p| p.declare_out_variable())
-            .collect::<Vec<_>>();
-        if is_draw_operation(&self.name) {
-            variables.insert(
-                0,
-                String::from("self.prepare_draw()?;"),
-            );
-        }
-        variables.join("\n")
+            .collect::<Vec<_>>()
+            .join("\n")
     }
 
     fn get_method_call(&self, with_optional: bool) -> String {
@@ -178,7 +161,15 @@ impl Operation {
         all_params.append(
             &mut self
                 .required
-                .clone(),
+                .clone()
+                .into_iter()
+                .filter(|p| {
+                    !matches!(
+                        p.param_type,
+                        ParamType::MutSelf
+                    )
+                })
+                .collect::<Vec<_>>(),
         );
         all_params.append(
             &mut self
@@ -210,7 +201,7 @@ impl Operation {
                                 p.vips_name, p.name
                             )
                         }
-                        ParamType::RefSelf | ParamType::MutSelf => {
+                        ParamType::RefSelf => {
                             format!(
                                 r#".set("{}", self)"#,
                                 p.vips_name
@@ -537,6 +528,7 @@ impl Parameter {
                     self.name,
                 )
             }
+            ParamType::MutSelf => String::from("let mut image_out = self.prepare_draw()?;"),
             ParamType::VipsSource => {
                 format!(
                     "let mut {}_out = VipsSource::from(null_mut());",
@@ -564,8 +556,7 @@ impl Parameter {
 
     fn param_declaration(&self) -> String {
         match self.param_type {
-            ParamType::RefSelf => "&self".to_string(),
-            ParamType::MutSelf => "&mut self".to_string(),
+            ParamType::RefSelf | ParamType::MutSelf => "&self".to_string(),
             _ => format!(
                 "{}: {}",
                 self.name,
@@ -702,6 +693,7 @@ impl ParamType {
             ParamType::VipsImage {
                 ..
             } => String::from("VipsImage"),
+            ParamType::MutSelf => String::from("VipsImage"),
             ParamType::VipsSource => String::from("VipsSource"),
             ParamType::VipsTarget => String::from("VipsTarget"),
             ParamType::VipsBlob => String::from("Vec<u8>"),
@@ -709,7 +701,8 @@ impl ParamType {
                 name,
                 ..
             } => Self::enum_name(name),
-            ParamType::RefSelf | ParamType::MutSelf => String::new(),
+
+            ParamType::RefSelf => String::new(),
         }
     }
 
@@ -980,7 +973,7 @@ fn parse_param(
     param_list: Vec<&str>,
     order: u8,
     prev: Option<String>,
-    thread_unsafe: bool,
+    required: bool,
 ) -> Option<(
     bool,
     Parameter,
@@ -1014,8 +1007,15 @@ fn parse_param(
     let param_type = if param_list[3].starts_with("string") {
         ParamType::Str
     } else if param_list[3].starts_with("VipsImage") {
-        if order == 0 && !is_output {
-            if thread_unsafe {
+        let flag_str = param_list[3]
+            .split(":")
+            .collect::<Vec<&str>>()[1];
+        let flag: i32 = flag_str
+            .parse()
+            .unwrap();
+        let modify = (flag & 128) != 0;
+        if required && order == 0 && !is_output {
+            if modify {
                 ParamType::MutSelf
             } else {
                 ParamType::RefSelf
@@ -1201,7 +1201,6 @@ fn parse_output(output: String) -> Vec<Operation> {
                     .skip(1)
                     .peekable(); // skip the first line PARAM:
                 let mut order: u8 = 0;
-                let thread_unsafe = is_thread_unsafe(name_split[0]);
                 while required_vals
                     .peek()
                     .is_some()
@@ -1225,11 +1224,17 @@ fn parse_output(output: String) -> Vec<Operation> {
                             .collect(),
                         order,
                         prev,
-                        thread_unsafe,
+                        true,
                     ) {
                         if is_output {
                             output.push(param);
                         } else {
+                            if matches!(
+                                param.param_type,
+                                ParamType::MutSelf
+                            ) {
+                                output.push(param.clone());
+                            }
                             required.push(param);
                         }
                         order += 1;
@@ -1252,7 +1257,7 @@ fn parse_output(output: String) -> Vec<Operation> {
                         param_list,
                         0,
                         None,
-                        thread_unsafe,
+                        false,
                     ) {
                         optional.push(param);
                     }
@@ -1403,7 +1408,7 @@ fn add_missiong(methods: &mut String) {
         /// returns `VipsImage` - Output image
         ///
         /// other: `VipsImage` -> Input images
-        pub fn bandjoin_with(self, other: VipsImage) -> Result<VipsImage> {
+        pub fn bandjoin2(self, other: VipsImage) -> Result<VipsImage> {
             Self::bandjoin(&[self, other])
         }
     "#,
