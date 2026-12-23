@@ -934,7 +934,7 @@ impl VipsImage {
                 )
                 .set(
                     "boolean",
-                    boolean as i32,
+                    boolean,
                 ),
         )?;
         utils::result(
@@ -1236,7 +1236,7 @@ impl VipsImage {
                 )
                 .set(
                     "boolean",
-                    boolean as i32,
+                    boolean,
                 ),
         )?;
         utils::result(
@@ -1264,7 +1264,7 @@ impl VipsImage {
                 )
                 .set(
                     "boolean",
-                    boolean as i32,
+                    boolean,
                 )
                 .set("c", c),
         )?;
@@ -1406,7 +1406,7 @@ impl VipsImage {
                 )
                 .set(
                     "format",
-                    format as i32,
+                    format,
                 ),
         )?;
         utils::result(
@@ -1436,7 +1436,7 @@ impl VipsImage {
                 )
                 .set(
                     "format",
-                    format as i32,
+                    format,
                 ),
         )?;
         utils::result(
@@ -1508,7 +1508,7 @@ impl VipsImage {
                 )
                 .set(
                     "space",
-                    space as i32,
+                    space,
                 ),
         )?;
         utils::result(
@@ -1542,7 +1542,7 @@ impl VipsImage {
                 )
                 .set(
                     "space",
-                    space as i32,
+                    space,
                 ),
         )?;
         utils::result(
@@ -1643,7 +1643,7 @@ impl VipsImage {
                 )
                 .set(
                     "cmplx",
-                    cmplx as i32,
+                    cmplx,
                 ),
         )?;
         utils::result(
@@ -1669,7 +1669,7 @@ impl VipsImage {
                 )
                 .set(
                     "cmplx",
-                    cmplx as i32,
+                    cmplx,
                 ),
         )?;
         utils::result(
@@ -1722,10 +1722,7 @@ impl VipsImage {
                     "out",
                     &mut out_out,
                 )
-                .set(
-                    "get",
-                    get as i32,
-                ),
+                .set("get", get),
         )?;
         utils::result(
             vips_op_response,
@@ -1759,7 +1756,7 @@ impl VipsImage {
                 )
                 .set(
                     "mode",
-                    mode as i32,
+                    mode,
                 ),
         )?;
         utils::result(
@@ -1809,7 +1806,7 @@ impl VipsImage {
                 )
                 .set(
                     "mode",
-                    mode as i32,
+                    mode,
                 ),
         )?;
         utils::result(
@@ -2253,7 +2250,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 ),
         )?;
         utils::result(
@@ -4254,7 +4251,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 ),
         )?;
         utils::result(
@@ -5130,7 +5127,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 )
                 .set(
                     "width",
@@ -5180,7 +5177,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 )
                 .set(
                     "width",
@@ -6690,7 +6687,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 ),
         )?;
         utils::result(
@@ -6736,7 +6733,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 ),
         )?;
         utils::result(
@@ -9650,7 +9647,7 @@ impl VipsImage {
                 )
                 .set(
                     "math2",
-                    math2 as i32,
+                    math2,
                 ),
         )?;
         utils::result(
@@ -9678,7 +9675,7 @@ impl VipsImage {
                 )
                 .set(
                     "math2",
-                    math2 as i32,
+                    math2,
                 )
                 .set("c", c),
         )?;
@@ -9705,7 +9702,7 @@ impl VipsImage {
                 )
                 .set(
                     "math",
-                    math as i32,
+                    math,
                 ),
         )?;
         utils::result(
@@ -10262,7 +10259,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 )
                 .set("dx", dx)
                 .set("dy", dy),
@@ -10310,7 +10307,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 )
                 .set("dx", dx)
                 .set("dy", dy),
@@ -10427,7 +10424,7 @@ impl VipsImage {
                 )
                 .set(
                     "morph",
-                    morph as i32,
+                    morph,
                 ),
         )?;
         utils::result(
@@ -10486,7 +10483,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 )
                 .set("xr1", xr1)
                 .set("yr1", yr1)
@@ -10566,7 +10563,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 )
                 .set("xr1", xr1)
                 .set("yr1", yr1)
@@ -10621,7 +10618,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 )
                 .set(
                     "xref",
@@ -10707,7 +10704,7 @@ impl VipsImage {
                 )
                 .set(
                     "direction",
-                    direction as i32,
+                    direction,
                 )
                 .set(
                     "xref",
@@ -13615,7 +13612,7 @@ impl VipsImage {
                 )
                 .set(
                     "relational",
-                    relational as i32,
+                    relational,
                 ),
         )?;
         utils::result(
@@ -13647,7 +13644,7 @@ impl VipsImage {
                 )
                 .set(
                     "relational",
-                    relational as i32,
+                    relational,
                 )
                 .set("c", c),
         )?;
@@ -13894,7 +13891,7 @@ impl VipsImage {
                 )
                 .set(
                     "angle",
-                    angle as i32,
+                    angle,
                 ),
         )?;
         utils::result(
@@ -13986,7 +13983,7 @@ impl VipsImage {
                 )
                 .set(
                     "round",
-                    round as i32,
+                    round,
                 ),
         )?;
         utils::result(
@@ -14287,7 +14284,7 @@ impl VipsImage {
                 )
                 .set(
                     "shape",
-                    shape as i32,
+                    shape,
                 ),
         )?;
         utils::result(
@@ -14339,7 +14336,7 @@ impl VipsImage {
                 )
                 .set(
                     "shape",
-                    shape as i32,
+                    shape,
                 ),
         )?;
         utils::result(

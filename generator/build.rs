@@ -211,7 +211,7 @@ impl Operation {
                             ..
                         } => {
                             format!(
-                                r#".set("{}", {} as i32)"#,
+                                r#".set("{}", {})"#,
                                 p.vips_name, p.name
                             )
                         }
