@@ -795,8 +795,8 @@ impl VipsImage {
     /// VipsArrayjoin (arrayjoin), join an array of images
     /// returns `VipsImage` - Output image
     ///
-    /// inp: `&[VipsImage]` -> Array of input images
-    pub fn arrayjoin(inp: &[VipsImage]) -> Result<VipsImage> {
+    /// inp: `&[&VipsImage]` -> Array of input images
+    pub fn arrayjoin(inp: &[&VipsImage]) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "arrayjoin",
@@ -817,7 +817,7 @@ impl VipsImage {
     /// VipsArrayjoin (arrayjoin), join an array of images
     /// returns `VipsImage` - Output image
     ///
-    /// inp: `&[VipsImage]` -> Array of input images
+    /// inp: `&[&VipsImage]` -> Array of input images
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -834,7 +834,7 @@ impl VipsImage {
     /// hspacing: `i32` -> Horizontal spacing between images
     ///
     /// vspacing: `i32` -> Vertical spacing between images
-    pub fn arrayjoin_with_opts(inp: &[VipsImage], option: VOption) -> Result<VipsImage> {
+    pub fn arrayjoin_with_opts(inp: &[&VipsImage], option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "arrayjoin",
@@ -991,8 +991,8 @@ impl VipsImage {
     /// VipsBandjoin (bandjoin), bandwise join a set of images
     /// returns `VipsImage` - Output image
     ///
-    /// inp: `&[VipsImage]` -> Array of input images
-    pub fn bandjoin(inp: &[VipsImage]) -> Result<VipsImage> {
+    /// inp: `&[&VipsImage]` -> Array of input images
+    pub fn bandjoin(inp: &[&VipsImage]) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "bandjoin",
@@ -1056,8 +1056,8 @@ impl VipsImage {
     /// VipsBandrank (bandrank), band-wise rank of a set of images
     /// returns `VipsImage` - Output image
     ///
-    /// inp: `&[VipsImage]` -> Array of input images
-    pub fn bandrank(inp: &[VipsImage]) -> Result<VipsImage> {
+    /// inp: `&[&VipsImage]` -> Array of input images
+    pub fn bandrank(inp: &[&VipsImage]) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "bandrank",
@@ -1078,12 +1078,12 @@ impl VipsImage {
     /// VipsBandrank (bandrank), band-wise rank of a set of images
     /// returns `VipsImage` - Output image
     ///
-    /// inp: `&[VipsImage]` -> Array of input images
+    /// inp: `&[&VipsImage]` -> Array of input images
     ///
     /// <ins>Optional arguments</ins>
     ///
     /// index: `i32` -> Select this band element from sorted list
-    pub fn bandrank_with_opts(inp: &[VipsImage], option: VOption) -> Result<VipsImage> {
+    pub fn bandrank_with_opts(inp: &[&VipsImage], option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "bandrank",
@@ -1364,8 +1364,8 @@ impl VipsImage {
     /// VipsCase (case), use pixel values to pick cases from an array of images
     /// returns `VipsImage` - Output image
     ///
-    /// cases: `&[VipsImage]` -> Array of case images
-    pub fn case(&self, cases: &[VipsImage]) -> Result<VipsImage> {
+    /// cases: `&[&VipsImage]` -> Array of case images
+    pub fn case(&self, cases: &[&VipsImage]) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "case",
@@ -1819,10 +1819,10 @@ impl VipsImage {
     /// VipsComposite (composite), blend an array of images with an array of blend modes
     /// returns `VipsImage` - Output image
     ///
-    /// inp: `&[VipsImage]` -> Array of input images
+    /// inp: `&[&VipsImage]` -> Array of input images
     ///
     /// mode: `&[i32]` -> Array of VipsBlendMode to join with
-    pub fn composite(inp: &[VipsImage], mode: &[i32]) -> Result<VipsImage> {
+    pub fn composite(inp: &[&VipsImage], mode: &[i32]) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "composite",
@@ -1847,7 +1847,7 @@ impl VipsImage {
     /// VipsComposite (composite), blend an array of images with an array of blend modes
     /// returns `VipsImage` - Output image
     ///
-    /// inp: `&[VipsImage]` -> Array of input images
+    /// inp: `&[&VipsImage]` -> Array of input images
     ///
     /// mode: `&[i32]` -> Array of VipsBlendMode to join with
     ///
@@ -1861,7 +1861,7 @@ impl VipsImage {
     ///
     /// premultiplied: `bool` -> Images have premultiplied alpha
     pub fn composite_with_opts(
-        inp: &[VipsImage],
+        inp: &[&VipsImage],
         mode: &[i32],
         option: VOption,
     ) -> Result<VipsImage> {
@@ -15131,8 +15131,8 @@ impl VipsImage {
     /// VipsSum (sum), sum an array of images
     /// returns `VipsImage` - Output image
     ///
-    /// inp: `&[VipsImage]` -> Array of input images
-    pub fn sum(inp: &[VipsImage]) -> Result<VipsImage> {
+    /// inp: `&[&VipsImage]` -> Array of input images
+    pub fn sum(inp: &[&VipsImage]) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "sum",
@@ -15369,8 +15369,8 @@ impl VipsImage {
     /// VipsSwitch (switch), find the index of the first non-zero pixel in tests
     /// returns `VipsImage` - Output image
     ///
-    /// tests: `&[VipsImage]` -> Table of images to test
-    pub fn switch(tests: &[VipsImage]) -> Result<VipsImage> {
+    /// tests: `&[&VipsImage]` -> Table of images to test
+    pub fn switch(tests: &[&VipsImage]) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "switch",
@@ -15415,7 +15415,7 @@ impl VipsImage {
     ///
     /// <ins>Optional arguments</ins>
     ///
-    /// in: `&[VipsImage]` -> Array of input images
+    /// in: `&[&VipsImage]` -> Array of input images
     ///
     /// out: `&mut VipsImage` -> Output image
     ///
@@ -17993,7 +17993,7 @@ impl VipsImage {
     /// returns `VipsImage` - Output image
     ///
     /// other: `VipsImage` -> Input images
-    pub fn bandjoin2(self, other: VipsImage) -> Result<VipsImage> {
+    pub fn bandjoin2(&self, other: &VipsImage) -> Result<VipsImage> {
         Self::bandjoin(&[self, other])
     }
 

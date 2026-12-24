@@ -748,7 +748,7 @@ impl ParamType {
                 }
             }
             ParamType::ArrayByte => String::from("&[u8]"),
-            ParamType::ArrayImage => String::from("&[VipsImage]"),
+            ParamType::ArrayImage => String::from("&[&VipsImage]"),
             ParamType::VipsInterpolate => String::from("&VipsInterpolate"),
             ParamType::VipsImage {
                 ..
@@ -807,7 +807,7 @@ impl ParamType {
             ParamType::ArrayInt => String::from("&[i32]"),
             ParamType::ArrayDouble => String::from("&[f64]"),
             ParamType::ArrayByte => String::from("&[u8]"),
-            ParamType::ArrayImage => String::from("&[VipsImage]"),
+            ParamType::ArrayImage => String::from("&[&VipsImage]"),
             ParamType::VipsInterpolate => String::from("&VipsInterpolate"),
             ParamType::VipsImage {
                 ..
@@ -1408,7 +1408,7 @@ fn add_missiong(methods: &mut String) {
         /// returns `VipsImage` - Output image
         ///
         /// other: `VipsImage` -> Input images
-        pub fn bandjoin2(self, other: VipsImage) -> Result<VipsImage> {
+        pub fn bandjoin2(&self, other: &VipsImage) -> Result<VipsImage> {
             Self::bandjoin(&[self, other])
         }
     "#,

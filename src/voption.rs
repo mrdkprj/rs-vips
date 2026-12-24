@@ -565,7 +565,7 @@ enum VipsValue<'a> {
     IntArray(&'a [i32]),
     DoubleArray(&'a [f64]),
     MutDoubleArray(&'a mut Vec<f64>),
-    ImageArray(&'a [crate::VipsImage]),
+    ImageArray(&'a [&'a crate::VipsImage]),
     Blob(&'a [u8]),
     MutBlob(&'a mut Vec<u8>),
     Target(&'a crate::VipsTarget),
@@ -924,8 +924,8 @@ impl<'a, const N: usize> Setter<'a, &'a [f64; N]> for VOption<'a> {
 }
 
 // input &[VipsImage]
-impl<'a> Setter<'a, &'a [crate::VipsImage]> for VOption<'a> {
-    fn set(mut self, name: &str, value: &'a [crate::VipsImage]) -> VOption<'a> {
+impl<'a> Setter<'a, &'a [&'a crate::VipsImage]> for VOption<'a> {
+    fn set(mut self, name: &str, value: &'a [&'a crate::VipsImage]) -> VOption<'a> {
         self.options
             .push(
                 Pair::input(
@@ -935,7 +935,7 @@ impl<'a> Setter<'a, &'a [crate::VipsImage]> for VOption<'a> {
             );
         self
     }
-    fn add(&mut self, name: &str, value: &'a [crate::VipsImage]) {
+    fn add(&mut self, name: &str, value: &'a [&'a crate::VipsImage]) {
         self.options
             .push(
                 Pair::input(
@@ -946,8 +946,8 @@ impl<'a> Setter<'a, &'a [crate::VipsImage]> for VOption<'a> {
     }
 }
 
-impl<'a, const N: usize> Setter<'a, &'a [crate::VipsImage; N]> for VOption<'a> {
-    fn set(mut self, name: &str, value: &'a [crate::VipsImage; N]) -> VOption<'a> {
+impl<'a, const N: usize> Setter<'a, &'a [&'a crate::VipsImage; N]> for VOption<'a> {
+    fn set(mut self, name: &str, value: &'a [&'a crate::VipsImage; N]) -> VOption<'a> {
         self.options
             .push(
                 Pair::input(
@@ -957,7 +957,7 @@ impl<'a, const N: usize> Setter<'a, &'a [crate::VipsImage; N]> for VOption<'a> {
             );
         self
     }
-    fn add(&mut self, name: &str, value: &'a [crate::VipsImage; N]) {
+    fn add(&mut self, name: &str, value: &'a [&'a crate::VipsImage; N]) {
         self.options
             .push(
                 Pair::input(
