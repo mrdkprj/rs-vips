@@ -611,6 +611,19 @@ impl<'a> VOption<'a> {
     }
 }
 
+#[doc(hidden)]
+#[macro_export]
+macro_rules! opts {
+    ( $( $key:ident = $val:expr ),* $(,)? ) => {{
+        let mut op = $crate::voption::VOption::new();
+        $(
+            op.add(stringify!($key), $val);
+        )*
+        op
+    }};
+}
+pub use crate::opts;
+
 mod private {
     #[derive(Debug, Clone, Copy)]
     pub enum Primitive {}
