@@ -16,8 +16,8 @@ use crate::{
         VipsArgumentInstance, VipsImage, VipsObject, VipsOperation,
     },
     utils::{
-        g_warning, get_g_type, new_c_string, G_TYPE_BOOLEAN, G_TYPE_DOUBLE, G_TYPE_INT,
-        G_TYPE_STRING, G_TYPE_UINT64,
+        g_warning, get_g_type, new_c_string, path_to_cstring, G_TYPE_BOOLEAN, G_TYPE_DOUBLE,
+        G_TYPE_INT, G_TYPE_STRING, G_TYPE_UINT64,
     },
     Result,
 };
@@ -25,6 +25,7 @@ use num_enum::TryFromPrimitive;
 use std::{
     ffi::{c_char, c_int, c_void},
     mem::MaybeUninit,
+    path::Path,
     sync::Arc,
 };
 
@@ -346,6 +347,17 @@ fn set_opreration(
                         str.as_ptr(),
                     );
                 }
+                VipsValue::Path(value) => {
+                    let str = path_to_cstring(value)?;
+                    g_value_init(
+                        gvalue_ptr,
+                        get_g_type(G_TYPE_STRING)?,
+                    );
+                    g_value_set_string(
+                        gvalue_ptr,
+                        str.as_ptr(),
+                    );
+                }
                 VipsValue::CStr(value) => {
                     g_value_init(
                         gvalue_ptr,
@@ -559,6 +571,7 @@ enum VipsValue<'a> {
     Double(f64),
     MutDouble(&'a mut f64),
     Str(&'a str),
+    Path(&'a Path),
     CStr(*const c_char),
     Image(&'a crate::VipsImage),
     MutImage(&'a mut crate::VipsImage),
@@ -795,6 +808,28 @@ impl<'a> Setter<'a, &'a String> for VOption<'a> {
                 Pair::input(
                     name,
                     VipsValue::Str(value),
+                ),
+            );
+    }
+}
+
+impl<'a> Setter<'a, &'a Path> for VOption<'a> {
+    fn set(mut self, name: &str, value: &'a Path) -> VOption<'a> {
+        self.options
+            .push(
+                Pair::input(
+                    name,
+                    VipsValue::Path(value),
+                ),
+            );
+        self
+    }
+    fn add(&mut self, name: &str, value: &'a Path) {
+        self.options
+            .push(
+                Pair::input(
+                    name,
+                    VipsValue::Path(value),
                 ),
             );
     }

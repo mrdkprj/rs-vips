@@ -19,6 +19,7 @@ struct Operation {
     required: Vec<Parameter>,
     optional: Vec<Parameter>,
     output: Vec<Parameter>,
+    is_file_loader_saver: bool,
 }
 
 // Prevent the last "s" is treated as plural and removed
@@ -215,6 +216,12 @@ impl Operation {
                                 p.vips_name, p.name
                             )
                         }
+                        ParamType::FileName => {
+                            format!(
+                                r#".set("{}", {}.as_ref())"#,
+                                p.vips_name, p.name
+                            )
+                        }
                         _ => format!(
                             r#".set("{}", {})"#,
                             p.vips_name, p.name
@@ -344,10 +351,18 @@ impl Operation {
                 types
             )
         };
-        format!(
-            "pub fn {}({}) -> Result<{}>",
-            name, params, return_type
-        )
+
+        if self.is_file_loader_saver {
+            format!(
+                "pub fn {}<P: AsRef<Path>>({}) -> Result<{}>",
+                name, params, return_type
+            )
+        } else {
+            format!(
+                "pub fn {}({}) -> Result<{}>",
+                name, params, return_type
+            )
+        }
     }
 
     fn enumeration(&self) -> Vec<String> {
@@ -557,6 +572,10 @@ impl Parameter {
     fn param_declaration(&self) -> String {
         match self.param_type {
             ParamType::RefSelf | ParamType::MutSelf => "&self".to_string(),
+            ParamType::FileName => format!(
+                "{}: P",
+                self.name,
+            ),
             _ => format!(
                 "{}: {}",
                 self.name,
@@ -585,6 +604,7 @@ enum ParamType {
         default: f64,
     },
     Str,
+    FileName,
     Enum {
         name: String,
         entries: Vec<Enumeration>,
@@ -681,7 +701,7 @@ impl ParamType {
             ParamType::Double {
                 ..
             } => String::from("f64"),
-            ParamType::Str => String::from("String"),
+            ParamType::Str | ParamType::FileName => String::from("String"),
             ParamType::Bool {
                 ..
             } => String::from("bool"),
@@ -730,6 +750,7 @@ impl ParamType {
                 }
             }
             ParamType::Str => String::from("&str"),
+            ParamType::FileName => String::from("AsRef<Path>"),
             ParamType::Bool {
                 ..
             } => {
@@ -801,6 +822,7 @@ impl ParamType {
                 ..
             } => String::from("f64"),
             ParamType::Str => String::from("&str"),
+            ParamType::FileName => String::from("AsRef<Path>"),
             ParamType::Bool {
                 ..
             } => String::from("bool"),
@@ -873,7 +895,7 @@ impl ParamType {
                 "{:.1}",
                 default
             ),
-            ParamType::Str => String::from("String::new()"),
+            ParamType::Str | ParamType::FileName => String::from("String::new()"),
             ParamType::Bool {
                 default,
                 ..
@@ -1005,7 +1027,11 @@ fn parse_param(
     }
     let description = param_list[2];
     let param_type = if param_list[3].starts_with("string") {
-        ParamType::Str
+        if !is_output && param_name == "filename" {
+            ParamType::FileName
+        } else {
+            ParamType::Str
+        }
     } else if param_list[3].starts_with("VipsImage") {
         let flag_str = param_list[3]
             .split(":")
@@ -1263,6 +1289,15 @@ fn parse_output(output: String) -> Vec<Operation> {
                     }
                 }
 
+                let is_file_loader_saver = required
+                    .iter()
+                    .any(|p| {
+                        matches!(
+                            p.param_type,
+                            ParamType::FileName
+                        )
+                    });
+
                 Operation {
                     name: if name_split[0] == "match" {
                         String::from("matches")
@@ -1280,6 +1315,7 @@ fn parse_output(output: String) -> Vec<Operation> {
                     required,
                     optional,
                     output,
+                    is_file_loader_saver,
                 }
             },
         )
@@ -1472,7 +1508,7 @@ fn generate_opts_and_enums(out_path: PathBuf) {
     use crate::voption::{{call, Setter, VOption}};
     use crate::Result;
     use crate::VipsImage;
-    use std::ptr::null_mut;
+    use std::{{path::Path, ptr::null_mut}};
 
     impl VipsImage {{
         {}

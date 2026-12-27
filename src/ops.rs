@@ -10,7 +10,7 @@ use crate::Result;
 use crate::VipsImage;
 use crate::VipsSource;
 use crate::VipsTarget;
-use std::ptr::null_mut;
+use std::{path::Path, ptr::null_mut};
 
 impl VipsImage {
     /// VipsCICP2scRGB (CICP2scRGB), transform CICP to scRGB
@@ -733,15 +733,15 @@ impl VipsImage {
     /// VipsForeignLoadAnalyze (analyzeload), load an Analyze6 image (.img, .hdr), priority=-50, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn analyzeload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn analyzeload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "analyzeload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -758,7 +758,7 @@ impl VipsImage {
     /// VipsForeignLoadAnalyze (analyzeload), load an Analyze6 image (.img, .hdr), priority=-50, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -771,14 +771,17 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn analyzeload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn analyzeload_with_opts<P: AsRef<Path>>(
+        filename: P,
+        option: VOption,
+    ) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "analyzeload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -2263,15 +2266,15 @@ impl VipsImage {
     /// VipsForeignLoadCsvFile (csvload), load csv (.csv), priority=0, untrusted, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn csvload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn csvload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "csvload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -2288,7 +2291,7 @@ impl VipsImage {
     /// VipsForeignLoadCsvFile (csvload), load csv (.csv), priority=0, untrusted, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -2309,14 +2312,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn csvload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn csvload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "csvload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -2402,15 +2405,15 @@ impl VipsImage {
 
     /// VipsForeignSaveCsvFile (csvsave), save image to csv, nocache (.csv), priority=0, mono
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn csvsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn csvsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "csvsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -2422,7 +2425,7 @@ impl VipsImage {
 
     /// VipsForeignSaveCsvFile (csvsave), save image to csv, nocache (.csv), priority=0, mono
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -2435,14 +2438,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn csvsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn csvsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "csvsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -2594,15 +2597,15 @@ impl VipsImage {
     /// VipsForeignLoadDcRawFile (dcrawload), load RAW camera files (.3fr, .ari, .arw, .cap, .cin, .cr2, .cr3, .crw, .dcr, .dng, .erf, .fff, .iiq, .k25, .kdc, .mdc, .mos, .mrw, .nef, .nrw, .orf, .ori, .pef, .pxn, .raf, .raw, .rw2, .rwl, .sr2, .srf, .srw, .x3f), priority=100, untrusted, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn dcrawload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn dcrawload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "dcrawload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -2619,7 +2622,7 @@ impl VipsImage {
     /// VipsForeignLoadDcRawFile (dcrawload), load RAW camera files (.3fr, .ari, .arw, .cap, .cin, .cr2, .cr3, .crw, .dcr, .dng, .erf, .fff, .iiq, .k25, .kdc, .mdc, .mos, .mrw, .nef, .nrw, .orf, .ori, .pef, .pxn, .raf, .raw, .rw2, .rwl, .sr2, .srf, .srw, .x3f), priority=100, untrusted, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -2638,14 +2641,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn dcrawload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn dcrawload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "dcrawload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -3280,15 +3283,15 @@ impl VipsImage {
 
     /// VipsForeignSaveDzFile (dzsave), save image to deepzoom file, nocache (.dz, .szi), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn dzsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn dzsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "dzsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -3300,7 +3303,7 @@ impl VipsImage {
 
     /// VipsForeignSaveDzFile (dzsave), save image to deepzoom file, nocache (.dz, .szi), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -3339,14 +3342,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn dzsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn dzsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "dzsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -4018,15 +4021,15 @@ impl VipsImage {
     /// VipsForeignLoadFitsFile (fitsload), load a FITS image (.fits, .fit, .fts), priority=-50, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn fitsload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn fitsload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "fitsload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -4043,7 +4046,7 @@ impl VipsImage {
     /// VipsForeignLoadFitsFile (fitsload), load a FITS image (.fits, .fit, .fts), priority=-50, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -4056,14 +4059,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn fitsload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn fitsload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "fitsload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -4141,15 +4144,15 @@ impl VipsImage {
 
     /// VipsForeignSaveFits (fitssave), save image to fits file, nocache (.fits, .fit, .fts), priority=0, untrusted,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn fitssave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn fitssave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "fitssave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -4161,7 +4164,7 @@ impl VipsImage {
 
     /// VipsForeignSaveFits (fitssave), save image to fits file, nocache (.fits, .fit, .fts), priority=0, untrusted,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -4172,14 +4175,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn fitssave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn fitssave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "fitssave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -4663,15 +4666,15 @@ impl VipsImage {
     /// VipsForeignLoadNsgifFile (gifload), load GIF with libnsgif (.gif), priority=50, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn gifload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn gifload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "gifload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -4688,7 +4691,7 @@ impl VipsImage {
     /// VipsForeignLoadNsgifFile (gifload), load GIF with libnsgif (.gif), priority=50, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -4705,14 +4708,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn gifload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn gifload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "gifload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -4860,15 +4863,15 @@ impl VipsImage {
 
     /// VipsForeignSaveCgifFile (gifsave), save as gif, nocache (.gif), priority=0, rgb alpha
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn gifsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn gifsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "gifsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -4880,7 +4883,7 @@ impl VipsImage {
 
     /// VipsForeignSaveCgifFile (gifsave), save as gif, nocache (.gif), priority=0, rgb alpha
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -4907,14 +4910,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn gifsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn gifsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "gifsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -5302,15 +5305,15 @@ impl VipsImage {
     /// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=150, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn heifload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn heifload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "heifload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -5327,7 +5330,7 @@ impl VipsImage {
     /// VipsForeignLoadHeifFile (heifload), load a HEIF image (.heic, .heif, .avif), priority=150, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -5348,14 +5351,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn heifload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn heifload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "heifload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -5511,15 +5514,15 @@ impl VipsImage {
 
     /// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha cicp
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn heifsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn heifsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "heifsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -5531,7 +5534,7 @@ impl VipsImage {
 
     /// VipsForeignSaveHeifFile (heifsave), save image in HEIF format, nocache (.heic, .heif, .avif), priority=0, rgb alpha cicp
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -5560,14 +5563,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn heifsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn heifsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "heifsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -6746,15 +6749,15 @@ impl VipsImage {
     /// VipsForeignLoadJp2kFile (jp2kload), load JPEG2000 image (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn jp2kload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn jp2kload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "jp2kload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -6771,7 +6774,7 @@ impl VipsImage {
     /// VipsForeignLoadJp2kFile (jp2kload), load JPEG2000 image (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -6788,14 +6791,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn jp2kload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn jp2kload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "jp2kload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -6943,15 +6946,15 @@ impl VipsImage {
 
     /// VipsForeignSaveJp2kFile (jp2ksave), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn jp2ksave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn jp2ksave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "jp2ksave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -6963,7 +6966,7 @@ impl VipsImage {
 
     /// VipsForeignSaveJp2kFile (jp2ksave), save image in JPEG2000 format, nocache (.j2k, .jp2, .jpt, .j2c, .jpc), priority=0, untrusted,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -6984,14 +6987,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn jp2ksave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn jp2ksave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "jp2ksave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -7124,15 +7127,15 @@ impl VipsImage {
     /// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=150, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn jpegload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn jpegload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "jpegload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -7149,7 +7152,7 @@ impl VipsImage {
     /// VipsForeignLoadJpegFile (jpegload), load jpeg from file (.jpg, .jpeg, .jpe, .jfif), priority=150, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -7168,14 +7171,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn jpegload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn jpegload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "jpegload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -7327,15 +7330,15 @@ impl VipsImage {
 
     /// VipsForeignSaveJpegFile (jpegsave), save as jpeg, nocache (.jpg, .jpeg, .jpe, .jfif), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn jpegsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn jpegsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "jpegsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -7347,7 +7350,7 @@ impl VipsImage {
 
     /// VipsForeignSaveJpegFile (jpegsave), save as jpeg, nocache (.jpg, .jpeg, .jpe, .jfif), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -7376,14 +7379,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn jpegsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn jpegsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "jpegsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -7586,15 +7589,15 @@ impl VipsImage {
     /// VipsForeignLoadJxlFile (jxlload), load JPEG-XL image (.jxl), priority=0, untrusted, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn jxlload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn jxlload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "jxlload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -7611,7 +7614,7 @@ impl VipsImage {
     /// VipsForeignLoadJxlFile (jxlload), load JPEG-XL image (.jxl), priority=0, untrusted, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -7628,14 +7631,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn jxlload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn jxlload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "jxlload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -7783,15 +7786,15 @@ impl VipsImage {
 
     /// VipsForeignSaveJxlFile (jxlsave), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted, mono rgb alpha cicp scrgb
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn jxlsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn jxlsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "jxlsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -7803,7 +7806,7 @@ impl VipsImage {
 
     /// VipsForeignSaveJxlFile (jxlsave), save image in JPEG-XL format, nocache (.jxl), priority=0, untrusted, mono rgb alpha cicp scrgb
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -7830,14 +7833,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn jxlsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn jxlsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "jxlsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -9715,15 +9718,15 @@ impl VipsImage {
     /// VipsForeignLoadMat (matload), load mat from file (.mat), priority=0, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn matload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn matload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "matload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -9740,7 +9743,7 @@ impl VipsImage {
     /// VipsForeignLoadMat (matload), load mat from file (.mat), priority=0, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -9753,14 +9756,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn matload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn matload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "matload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -9797,15 +9800,15 @@ impl VipsImage {
     /// VipsForeignLoadMatrixFile (matrixload), load matrix (.mat), priority=0, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn matrixload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn matrixload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "matrixload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -9822,7 +9825,7 @@ impl VipsImage {
     /// VipsForeignLoadMatrixFile (matrixload), load matrix (.mat), priority=0, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -9835,14 +9838,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn matrixload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn matrixload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "matrixload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -9985,15 +9988,15 @@ impl VipsImage {
 
     /// VipsForeignSaveMatrixFile (matrixsave), save image to matrix, nocache (.mat), priority=0, mono
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn matrixsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn matrixsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "matrixsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -10005,7 +10008,7 @@ impl VipsImage {
 
     /// VipsForeignSaveMatrixFile (matrixsave), save image to matrix, nocache (.mat), priority=0, mono
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -10016,14 +10019,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn matrixsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn matrixsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "matrixsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -10806,15 +10809,15 @@ impl VipsImage {
     /// VipsForeignLoadOpenexr (openexrload), load an OpenEXR image (.exr), priority=200, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn openexrload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn openexrload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "openexrload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -10831,7 +10834,7 @@ impl VipsImage {
     /// VipsForeignLoadOpenexr (openexrload), load an OpenEXR image (.exr), priority=200, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -10844,14 +10847,17 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn openexrload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn openexrload_with_opts<P: AsRef<Path>>(
+        filename: P,
+        option: VOption,
+    ) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "openexrload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -10868,15 +10874,15 @@ impl VipsImage {
     /// VipsForeignLoadOpenslideFile (openslideload), load file with OpenSlide (.svs, .vms, .vmu, .ndpi, .scn, .mrxs, .svslide, .tif, .bif, .dcm), priority=152, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn openslideload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn openslideload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "openslideload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -10893,7 +10899,7 @@ impl VipsImage {
     /// VipsForeignLoadOpenslideFile (openslideload), load file with OpenSlide (.svs, .vms, .vmu, .ndpi, .scn, .mrxs, .svslide, .tif, .bif, .dcm), priority=152, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -10916,14 +10922,17 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn openslideload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn openslideload_with_opts<P: AsRef<Path>>(
+        filename: P,
+        option: VOption,
+    ) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "openslideload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -11019,15 +11028,15 @@ impl VipsImage {
     /// VipsForeignLoadPdfFile (pdfload), load PDF from file (poppler) (.pdf), priority=0, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn pdfload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn pdfload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "pdfload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -11044,7 +11053,7 @@ impl VipsImage {
     /// VipsForeignLoadPdfFile (pdfload), load PDF from file (poppler) (.pdf), priority=0, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -11071,14 +11080,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn pdfload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn pdfload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "pdfload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -11422,15 +11431,15 @@ impl VipsImage {
     /// VipsForeignLoadPngFile (pngload), load png from file (.png), priority=200, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn pngload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn pngload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "pngload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -11447,7 +11456,7 @@ impl VipsImage {
     /// VipsForeignLoadPngFile (pngload), load png from file (.png), priority=200, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -11466,14 +11475,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn pngload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn pngload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "pngload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -11625,15 +11634,15 @@ impl VipsImage {
 
     /// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha cicp
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn pngsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn pngsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "pngsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -11645,7 +11654,7 @@ impl VipsImage {
 
     /// VipsForeignSavePngFile (pngsave), save image to file as png, nocache (.png), priority=0, mono rgb alpha cicp
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -11672,14 +11681,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn pngsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn pngsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "pngsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -11824,15 +11833,15 @@ impl VipsImage {
     /// VipsForeignLoadPpmFile (ppmload), load ppm from file (.pbm, .pgm, .ppm, .pfm, .pnm), priority=200, untrusted, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn ppmload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn ppmload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "ppmload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -11849,7 +11858,7 @@ impl VipsImage {
     /// VipsForeignLoadPpmFile (ppmload), load ppm from file (.pbm, .pgm, .ppm, .pfm, .pnm), priority=200, untrusted, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -11862,14 +11871,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn ppmload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn ppmload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "ppmload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -12009,15 +12018,15 @@ impl VipsImage {
 
     /// VipsForeignSavePpmFile (ppmsave), save image to ppm file, nocache (.pbm, .pgm, .ppm, .pfm, .pnm), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn ppmsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn ppmsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "ppmsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -12029,7 +12038,7 @@ impl VipsImage {
 
     /// VipsForeignSavePpmFile (ppmsave), save image to ppm file, nocache (.pbm, .pgm, .ppm, .pfm, .pnm), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -12046,14 +12055,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn ppmsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn ppmsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "ppmsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -12326,15 +12335,15 @@ impl VipsImage {
     /// VipsForeignLoadQoiFile (qoiload), load qoi from file (.qoi), priority=200, untrusted, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn qoiload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn qoiload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "qoiload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -12351,7 +12360,7 @@ impl VipsImage {
     /// VipsForeignLoadQoiFile (qoiload), load qoi from file (.qoi), priority=200, untrusted, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -12364,14 +12373,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn qoiload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn qoiload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "qoiload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -12511,15 +12520,15 @@ impl VipsImage {
 
     /// VipsForeignSaveQoiFile (qoisave), save image to file as QOI (.qoi), priority=0, untrusted, rgb alpha
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn qoisave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn qoisave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "qoisave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -12531,7 +12540,7 @@ impl VipsImage {
 
     /// VipsForeignSaveQoiFile (qoisave), save image to file as QOI (.qoi), priority=0, untrusted, rgb alpha
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -12542,14 +12551,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn qoisave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn qoisave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "qoisave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -12738,15 +12747,15 @@ impl VipsImage {
     /// VipsForeignLoadRadFile (radload), load a Radiance image from a file (.hdr), priority=-50, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn radload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn radload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "radload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -12763,7 +12772,7 @@ impl VipsImage {
     /// VipsForeignLoadRadFile (radload), load a Radiance image from a file (.hdr), priority=-50, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -12776,14 +12785,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn radload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn radload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "radload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -12923,15 +12932,15 @@ impl VipsImage {
 
     /// VipsForeignSaveRadFile (radsave), save image to Radiance file, nocache (.hdr), priority=0, mono rgb
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn radsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn radsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "radsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -12943,7 +12952,7 @@ impl VipsImage {
 
     /// VipsForeignSaveRadFile (radsave), save image to Radiance file, nocache (.hdr), priority=0, mono rgb
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -12954,14 +12963,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn radsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn radsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "radsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -13112,21 +13121,26 @@ impl VipsImage {
     /// VipsForeignLoadRaw (rawload), load raw data from a file, priority=0, untrusted, get_flags, get_flags_filename, header
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// width: `i32` -> Image width in pixels
     ///
     /// height: `i32` -> Image height in pixels
     ///
     /// bands: `i32` -> Number of bands in image
-    pub fn rawload(filename: &str, width: i32, height: i32, bands: i32) -> Result<VipsImage> {
+    pub fn rawload<P: AsRef<Path>>(
+        filename: P,
+        width: i32,
+        height: i32,
+        bands: i32,
+    ) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "rawload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -13155,7 +13169,7 @@ impl VipsImage {
     /// VipsForeignLoadRaw (rawload), load raw data from a file, priority=0, untrusted, get_flags, get_flags_filename, header
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// width: `i32` -> Image width in pixels
     ///
@@ -13180,8 +13194,8 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn rawload_with_opts(
-        filename: &str,
+    pub fn rawload_with_opts<P: AsRef<Path>>(
+        filename: P,
         width: i32,
         height: i32,
         bands: i32,
@@ -13193,7 +13207,7 @@ impl VipsImage {
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -13221,15 +13235,15 @@ impl VipsImage {
 
     /// VipsForeignSaveRawFile (rawsave), save image to raw file, nocache (.raw), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn rawsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn rawsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "rawsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -13241,7 +13255,7 @@ impl VipsImage {
 
     /// VipsForeignSaveRawFile (rawsave), save image to raw file, nocache (.raw), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -13252,14 +13266,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn rawsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn rawsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "rawsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -15153,15 +15167,15 @@ impl VipsImage {
     /// VipsForeignLoadSvgFile (svgload), load SVG with rsvg (.svg, .svgz, .svg.gz), priority=-5, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn svgload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn svgload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "svgload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -15178,7 +15192,7 @@ impl VipsImage {
     /// VipsForeignLoadSvgFile (svgload), load SVG with rsvg (.svg, .svgz, .svg.gz), priority=-5, untrusted, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -15201,14 +15215,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn svgload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn svgload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "svgload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -15518,17 +15532,17 @@ impl VipsImage {
     /// VipsThumbnailFile (thumbnail), generate thumbnail from file, nocache
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to read from
+    /// filename: `AsRef<Path>` -> Filename to read from
     ///
     /// width: `i32` -> Size to this width
-    pub fn thumbnail(filename: &str, width: i32) -> Result<VipsImage> {
+    pub fn thumbnail<P: AsRef<Path>>(filename: P, width: i32) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "thumbnail",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -15549,7 +15563,7 @@ impl VipsImage {
     /// VipsThumbnailFile (thumbnail), generate thumbnail from file, nocache
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to read from
+    /// filename: `AsRef<Path>` -> Filename to read from
     ///
     /// width: `i32` -> Size to this width
     ///
@@ -15576,14 +15590,18 @@ impl VipsImage {
     /// intent: [`Intent`] -> Rendering intent
     ///
     /// fail_on: [`FailOn`] -> Error level to fail on
-    pub fn thumbnail_with_opts(filename: &str, width: i32, option: VOption) -> Result<VipsImage> {
+    pub fn thumbnail_with_opts<P: AsRef<Path>>(
+        filename: P,
+        width: i32,
+        option: VOption,
+    ) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "thumbnail",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -15864,15 +15882,15 @@ impl VipsImage {
     /// VipsForeignLoadTiffFile (tiffload), load tiff from file (.tif, .tiff), priority=50, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn tiffload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn tiffload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "tiffload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -15889,7 +15907,7 @@ impl VipsImage {
     /// VipsForeignLoadTiffFile (tiffload), load tiff from file (.tif, .tiff), priority=50, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -15912,14 +15930,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn tiffload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn tiffload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "tiffload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -16079,15 +16097,15 @@ impl VipsImage {
 
     /// VipsForeignSaveTiffFile (tiffsave), save image to tiff file, nocache (.tif, .tiff), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn tiffsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn tiffsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "tiffsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -16099,7 +16117,7 @@ impl VipsImage {
 
     /// VipsForeignSaveTiffFile (tiffsave), save image to tiff file, nocache (.tif, .tiff), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -16150,14 +16168,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn tiffsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn tiffsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "tiffsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -16506,15 +16524,15 @@ impl VipsImage {
     /// VipsForeignLoadUhdrFile (uhdrload), load a UHDR image (.jpg, .jpeg, .jpe, .jfif), priority=151, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn uhdrload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn uhdrload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "uhdrload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -16531,7 +16549,7 @@ impl VipsImage {
     /// VipsForeignLoadUhdrFile (uhdrload), load a UHDR image (.jpg, .jpeg, .jpe, .jfif), priority=151, is_a, get_flags, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -16546,14 +16564,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn uhdrload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn uhdrload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "uhdrload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -16697,15 +16715,15 @@ impl VipsImage {
 
     /// VipsForeignSaveUhdrFile (uhdrsave), save image in UltraHDR format, nocache (), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn uhdrsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn uhdrsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "uhdrsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -16717,7 +16735,7 @@ impl VipsImage {
 
     /// VipsForeignSaveUhdrFile (uhdrsave), save image in UltraHDR format, nocache (), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -16752,14 +16770,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn uhdrsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn uhdrsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "uhdrsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -16968,15 +16986,15 @@ impl VipsImage {
     /// VipsForeignLoadVipsFile (vipsload), load vips from file (.v, .vips), priority=200, untrusted, is_a, get_flags, get_flags_filename, header
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn vipsload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn vipsload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "vipsload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -16993,7 +17011,7 @@ impl VipsImage {
     /// VipsForeignLoadVipsFile (vipsload), load vips from file (.v, .vips), priority=200, untrusted, is_a, get_flags, get_flags_filename, header
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -17006,14 +17024,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn vipsload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn vipsload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "vipsload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -17091,15 +17109,15 @@ impl VipsImage {
 
     /// VipsForeignSaveVipsFile (vipssave), save image to file in vips format, nocache (.v, .vips), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn vipssave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn vipssave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "vipssave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -17111,7 +17129,7 @@ impl VipsImage {
 
     /// VipsForeignSaveVipsFile (vipssave), save image to file in vips format, nocache (.v, .vips), priority=0,
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -17122,14 +17140,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn vipssave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn vipssave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "vipssave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -17192,15 +17210,15 @@ impl VipsImage {
     /// VipsForeignLoadWebpFile (webpload), load webp from file (.webp), priority=200, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
-    pub fn webpload(filename: &str) -> Result<VipsImage> {
+    /// filename: `AsRef<Path>` -> Filename to load from
+    pub fn webpload<P: AsRef<Path>>(filename: P) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "webpload",
             VOption::new()
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -17217,7 +17235,7 @@ impl VipsImage {
     /// VipsForeignLoadWebpFile (webpload), load webp from file (.webp), priority=200, is_a, get_flags, get_flags_filename, header, load
     /// returns `VipsImage` - Output image
     ///
-    /// filename: `&str` -> Filename to load from
+    /// filename: `AsRef<Path>` -> Filename to load from
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -17236,14 +17254,14 @@ impl VipsImage {
     /// fail_on: [`FailOn`] -> Error level to fail on
     ///
     /// revalidate: `bool` -> Don't use a cached result for this operation
-    pub fn webpload_with_opts(filename: &str, option: VOption) -> Result<VipsImage> {
+    pub fn webpload_with_opts<P: AsRef<Path>>(filename: P, option: VOption) -> Result<VipsImage> {
         let mut out_out = VipsImage::from(null_mut());
         let vips_op_response = call(
             "webpload",
             option
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 )
                 .set(
                     "out",
@@ -17395,15 +17413,15 @@ impl VipsImage {
 
     /// VipsForeignSaveWebpFile (webpsave), save as WebP, nocache (.webp), priority=0, rgb alpha
     ///
-    /// filename: `&str` -> Filename to save to
-    pub fn webpsave(&self, filename: &str) -> Result<()> {
+    /// filename: `AsRef<Path>` -> Filename to save to
+    pub fn webpsave<P: AsRef<Path>>(&self, filename: P) -> Result<()> {
         let vips_op_response = call(
             "webpsave",
             VOption::new()
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
@@ -17415,7 +17433,7 @@ impl VipsImage {
 
     /// VipsForeignSaveWebpFile (webpsave), save as WebP, nocache (.webp), priority=0, rgb alpha
     ///
-    /// filename: `&str` -> Filename to save to
+    /// filename: `AsRef<Path>` -> Filename to save to
     ///
     /// <ins>Optional arguments</ins>
     ///
@@ -17456,14 +17474,14 @@ impl VipsImage {
     /// page_height: `i32` -> Set page height for multipage save
     ///
     /// profile: `&str` -> Filename of ICC profile to embed
-    pub fn webpsave_with_opts(&self, filename: &str, option: VOption) -> Result<()> {
+    pub fn webpsave_with_opts<P: AsRef<Path>>(&self, filename: P, option: VOption) -> Result<()> {
         let vips_op_response = call(
             "webpsave",
             option
                 .set("in", self)
                 .set(
                     "filename",
-                    filename,
+                    filename.as_ref(),
                 ),
         )?;
         utils::result(
